@@ -657,7 +657,7 @@ class _DashboardState extends State<Dashboard> {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
+                    color:  Colors.black,
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -720,8 +720,8 @@ class _DashboardState extends State<Dashboard> {
                   ),
                 );
               },
-              child: Padding(
-                padding: const EdgeInsets.all(10),
+              child: const Padding(
+                padding: EdgeInsets.all(10),
                 child: Icon(
                   Icons.tune_rounded,
                   color: Colors.white,
@@ -780,7 +780,7 @@ class _DashboardState extends State<Dashboard> {
                       BoxShadow(
                         color: isUserCity
                             ? Constants.OrangeColor.withOpacity(0.2)
-                            : Colors.black.withOpacity(0.04),
+                            :  Colors.black,
                         blurRadius: isUserCity ? 10 : 6,
                         offset: const Offset(0, 2),
                       ),

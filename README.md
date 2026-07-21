@@ -168,14 +168,14 @@ flutter run
 
 ## 📹 Demo & Preview
 
-### App Interface
-![CitiGuide UI](https://github.com/mahnoor643/CitiGuideFlutterApplication/assets/117991270/86246af4-f174-4b45-93d6-b49bf85e5bd2)
+<!-- ### App Interface
+![CitiGuide UI](https://github.com/mahnoor643/CitiGuideFlutterApplication/assets/117991270/86246af4-f174-4b45-93d6-b49bf85e5bd2) -->
 
 ### Video Walkthrough
 
 For a detailed walkthrough of CitiGuide features and functionality, watch the demo:
 
-📽️ **LinkedIn Demo**: [CitiGuide - Flutter Firebase Mobile App Development](https://www.linkedin.com/posts/mahnoor-tariq-803176253_flutter-firebase-mobileappdevelopment-activity-7199030259915075586-SeXP?utm_source=share&utm_medium=member_android)
+<!-- 📽️ **LinkedIn Demo**: [CitiGuide - Flutter Firebase Mobile App Development](https://www.linkedin.com/posts/mahnoor-tariq-803176253_flutter-firebase-mobileappdevelopment-activity-7199030259915075586-SeXP?utm_source=share&utm_medium=member_android) -->
 
 ---
 

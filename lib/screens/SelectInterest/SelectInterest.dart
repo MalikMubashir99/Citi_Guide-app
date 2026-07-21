@@ -210,7 +210,7 @@ class _SelectInterestPageState extends State<SelectInterestPage>
               BoxShadow(
                 color: isSelected
                     ? Constants.OrangeColor.withOpacity(0.12)
-                    : Colors.black.withOpacity(0.04),
+                    :  Colors.black,
                 blurRadius: isSelected ? 10 : 6,
                 offset: Offset(0, isSelected ? 3 : 2),
                 spreadRadius: isSelected ? 0.5 : 0,

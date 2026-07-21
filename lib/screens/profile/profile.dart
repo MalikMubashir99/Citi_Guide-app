@@ -103,10 +103,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
+                  const Text(
                     'Enter your current password to save changes.',
                     style: TextStyle(
-                      color: const Color(0xff888888),
+                      color:  Color(0xff888888),
                       fontSize: 13,
                     ),
                   ),
@@ -359,11 +359,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               color: const Color(0xffe5e5e5),
                               width: 1.2,
                             ),
-                            boxShadow: [
+                            boxShadow: const  [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.04),
+                                color: Colors.black,
                                 blurRadius: 8,
-                                offset: const Offset(0, 2),
+                                offset: Offset(0, 2),
                               ),
                             ],
                           ),
@@ -478,11 +478,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: const Color(0xffe5e5e5),
                                 width: 1.2,
                               ),
-                              boxShadow: [
+                              boxShadow: const [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.04),
+                                  color:  Colors.black,
                                   blurRadius: 8,
-                                  offset: const Offset(0, 2),
+                                  offset:  Offset(0, 2),
                                 ),
                               ],
                             ),
@@ -808,9 +808,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
               const Spacer(),
-              Icon(
+              const Icon(
                 Icons.arrow_forward_rounded,
-                color: const Color(0xffd0d0d0),
+                color:  Color(0xffd0d0d0),
                 size: 16,
               ),
             ],

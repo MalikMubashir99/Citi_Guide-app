@@ -117,11 +117,11 @@ class _DestinationDetailsState extends State<DestinationDetails> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: Constants.greyColor, width: 1.2),
-          boxShadow: [
+          boxShadow: const [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color:  Colors.black,
               blurRadius: 8,
-              offset: const Offset(0, 2),
+              offset:  Offset(0, 2),
             ),
           ],
         ),
@@ -242,12 +242,12 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                               decoration: BoxDecoration(
                                 color: _isSaved
                                     ? Constants.OrangeColor
-                                    : Colors.black.withOpacity(0.3),
+                                    : Colors.black,
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: _isSaved
                                       ? Constants.OrangeColor
-                                      : Colors.white.withOpacity(0.4),
+                                      : Colors.white,
                                   width: 1.5,
                                 ),
                               ),
@@ -281,17 +281,17 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                         ),
                       ),
                       // Gradient overlay
-                      DecoratedBox(
+                      const DecoratedBox  (
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
                               Colors.transparent,
-                              Colors.black.withOpacity(0.15),
-                              Colors.black.withOpacity(0.72),
+                              Colors.black,
+                              Colors.black,
                             ],
-                            stops: const [0.4, 0.65, 1.0],
+                            stops: [0.4, 0.65, 1.0],
                           ),
                         ),
                       ),
@@ -311,7 +311,7 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 10, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: Colors.black.withOpacity(0.35),
+                                    color: Colors.black,
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Row(
@@ -455,11 +455,11 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                               color: Constants.greyColor, width: 1.2),
-                          boxShadow: [
+                          boxShadow: const  [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.04),
+                              color:  Colors.black,
                               blurRadius: 8,
-                              offset: const Offset(0, 2),
+                              offset:  Offset(0, 2),
                             ),
                           ],
                         ),
@@ -508,11 +508,11 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                           decoration: BoxDecoration(
                             color: Constants.whiteColor,
                             borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
+                            boxShadow:const  [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.08),
+                                color: Colors.black,
                                 blurRadius: 12,
-                                offset: const Offset(0, 4),
+                                offset: Offset(0, 4),
                               ),
                             ],
                           ),

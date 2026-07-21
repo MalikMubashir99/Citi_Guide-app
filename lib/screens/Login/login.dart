@@ -628,13 +628,13 @@ class _LoginState extends State<Login> {
                                     ? null
                                     : _handleGoogleSignIn,
                                 child: _isLoading
-                                    ? SizedBox(
+                                    ?const SizedBox(
                                         height: 20,
                                         width: 20,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2,
                                           color:
-                                              const Color(0xff888888),
+                                               Color(0xff888888),
                                         ),
                                       )
                                     : Image.asset(
@@ -708,11 +708,11 @@ class _LoginState extends State<Login> {
           color: const Color(0xffe5e5e5),
           width: 1.2,
         ),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black,
             blurRadius: 8,
-            offset: const Offset(0, 2),
+            offset: Offset(0, 2),
           ),
         ],
       ),

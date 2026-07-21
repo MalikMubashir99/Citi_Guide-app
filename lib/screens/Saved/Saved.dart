@@ -129,7 +129,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
+                    color:  Colors.black,
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),

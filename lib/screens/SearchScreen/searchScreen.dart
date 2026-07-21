@@ -112,7 +112,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
+                    color:  Colors.black,
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -197,11 +197,11 @@ class _SearchScreenState extends State<SearchScreen> {
                                   color: const Color(0xffe5e5e5),
                                   width: 1.2,
                                 ),
-                                boxShadow: [
+                                boxShadow: const [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.04),
+                                    color: Colors.black,
                                     blurRadius: 8,
-                                    offset: const Offset(0, 2),
+                                    offset: Offset(0, 2),
                                   ),
                                 ],
                               ),
@@ -218,12 +218,12 @@ class _SearchScreenState extends State<SearchScreen> {
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
                                   ),
-                                  prefixIcon: Padding(
-                                    padding: const EdgeInsets.only(
+                                  prefixIcon: const Padding(
+                                    padding:  EdgeInsets.only(
                                         left: 12, right: 8),
                                     child: Icon(
                                       Icons.search_rounded,
-                                      color: const Color(0xffaaaaaa),
+                                      color:  Color(0xffaaaaaa),
                                       size: 20,
                                     ),
                                   ),
@@ -234,12 +234,12 @@ class _SearchScreenState extends State<SearchScreen> {
                                           onTap: () {
                                             searchController.clear();
                                           },
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
+                                          child: const Padding(
+                                            padding:  EdgeInsets.only(
                                                 right: 12),
                                             child: Icon(
                                               Icons.close_rounded,
-                                              color: const Color(0xffaaaaaa),
+                                              color:  Color(0xffaaaaaa),
                                               size: 18,
                                             ),
                                           ),
@@ -283,8 +283,8 @@ class _SearchScreenState extends State<SearchScreen> {
                                   // Filter functionality can be added here
                                   debugPrint("Filter tapped");
                                 },
-                                child: Padding(
-                                  padding: const EdgeInsets.all(10),
+                                child: const Padding(
+                                  padding:  EdgeInsets.all(10),
                                   child: Icon(
                                     Icons.tune_rounded,
                                     color: Colors.white,
@@ -317,10 +317,10 @@ class _SearchScreenState extends State<SearchScreen> {
                                       color: Colors.grey.shade200,
                                     ),
                                     const SizedBox(height: 12),
-                                    Text(
+                                    const Text(
                                       'Start searching',
                                       style: TextStyle(
-                                        color: const Color(0xffaaaaaa),
+                                        color:  Color(0xffaaaaaa),
                                         fontSize: 14,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -347,19 +347,19 @@ class _SearchScreenState extends State<SearchScreen> {
                                       color: Colors.grey.shade200,
                                     ),
                                     const SizedBox(height: 12),
-                                    Text(
+                                   const Text(
                                       'No destinations found',
                                       style: TextStyle(
-                                        color: const Color(0xff1a1a1a),
+                                        color:  Color(0xff1a1a1a),
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
                                     const SizedBox(height: 4),
-                                    Text(
+                                    const Text(
                                       'Try searching for a different place',
                                       style: TextStyle(
-                                        color: const Color(0xffaaaaaa),
+                                        color:  Color(0xffaaaaaa),
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -377,8 +377,8 @@ class _SearchScreenState extends State<SearchScreen> {
                                 padding: const EdgeInsets.only(bottom: 12),
                                 child: Text(
                                   '${cards.length} result${cards.length != 1 ? 's' : ''} found',
-                                  style: TextStyle(
-                                    color: const Color(0xff999999),
+                                  style: const TextStyle(
+                                    color:  Color(0xff999999),
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -414,11 +414,11 @@ class _SearchScreenState extends State<SearchScreen> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
               color: Colors.white,
-              boxShadow: [
+              boxShadow: const [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
+                  color: Colors.black,
                   blurRadius: 16,
-                  offset: const Offset(0, -4),
+                  offset:  Offset(0, -4),
                   spreadRadius: 1,
                 ),
               ],
