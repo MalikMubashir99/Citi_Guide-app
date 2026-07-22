@@ -19,7 +19,8 @@ class CityImgCard extends StatelessWidget {
     required this.OpacityHeight,
     required this.firstOpacityDivRow,
     required this.secondOpacityDivRow,
-    required this.OpacityAboveRemainingHeightForMargin, required this.cityImg,
+    required this.OpacityAboveRemainingHeightForMargin,
+    required this.cityImg,
   });
 
   @override
@@ -29,7 +30,8 @@ class CityImgCard extends StatelessWidget {
       child: Card(
         clipBehavior: Clip.antiAliasWithSaveLayer,
         color: Colors.transparent,
-        elevation: 4,
+        elevation: 6,
+        shadowColor: Constants.primaryColor.withOpacity(0.15),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
@@ -42,14 +44,24 @@ class CityImgCard extends StatelessWidget {
                 width: Widthcard,
                 height: ImgHeight,
                 fit: BoxFit.cover,
-                
+                errorBuilder: (_, __, ___) => Container(
+                  width: Widthcard,
+                  height: ImgHeight,
+                  color: Colors.grey.shade300,
+                  child: Icon(
+                    Icons.image_not_supported_rounded,
+                    size: 40,
+                    color: Colors.grey.shade500,
+                  ),
+                ),
               ),
             ),
             Align(
               alignment: Alignment.bottomCenter,
               child: Container(
-                margin:
-                    EdgeInsets.only(top: OpacityAboveRemainingHeightForMargin),
+                margin: EdgeInsets.only(
+                  top: OpacityAboveRemainingHeightForMargin,
+                ),
                 width: Widthcard,
                 height: OpacityHeight,
                 child: ClipRRect(
@@ -60,7 +72,8 @@ class CityImgCard extends StatelessWidget {
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                     child: Container(
-                      color: Color.fromARGB(255, 134, 132, 132).withOpacity(0.4),
+                      // ✅ Luxury Theme: Dark Slate with opacity for premium glass effect
+                      color: Constants.primaryColor.withOpacity(0.6),
                       child: Column(
                         children: [
                           firstOpacityDivRow,

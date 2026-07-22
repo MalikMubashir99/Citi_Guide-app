@@ -11,6 +11,7 @@ import 'package:citi_guide/widgets/greyButton.dart';
 import 'package:citi_guide/widgets/transparentButton.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 
 class Dashboard extends StatefulWidget {
@@ -110,7 +111,7 @@ class _DashboardState extends State<Dashboard> {
                 padding: const EdgeInsets.only(left: 10, right: 10, top: 5),
                 child: Text(
                   data?['locationName'] ?? 'Unknown Location',
-                  style: TextStyle(color: Constants.greyColor, fontSize: 12),
+                  style: TextStyle(color: Constants.textSecondaryColor, fontSize: 12),
                 ),
               ),
             ],
@@ -125,12 +126,17 @@ class _DashboardState extends State<Dashboard> {
                   leftRightPadding: 7,
                   widget_: Row(
                     children: [
-                      Icon(Icons.location_on_outlined,
-                          color: Constants.greyColor, size: 10),
+                      FaIcon(
+                        FontAwesomeIcons.locationDot,
+                        color: Constants.textSecondaryColor,
+                        size: 10,
+                      ),
                       Text(
                         data?['city'] ?? 'Unknown City',
-                        style:
-                            TextStyle(fontSize: 10, color: Constants.greyColor),
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: Constants.textSecondaryColor,
+                        ),
                       ),
                     ],
                   ),
@@ -148,8 +154,10 @@ class _DashboardState extends State<Dashboard> {
                   leftRightPadding: 7,
                   widget_: Text(
                     '${data?['distance'] ?? 'Unknown Distance'}',
-                    style:
-                        TextStyle(fontSize: 10, color: Constants.greyColor),
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: Constants.textSecondaryColor,
+                    ),
                   ),
                   OntapFunction: () {},
                   topBottomMargin: 2,
@@ -187,10 +195,10 @@ class _DashboardState extends State<Dashboard> {
             children: [
               Text(
                 interest,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xff1a1a1a),
+                  color: Constants.textPrimaryColor,
                   letterSpacing: 0.2,
                 ),
               ),
@@ -203,9 +211,9 @@ class _DashboardState extends State<Dashboard> {
                 child: AnimatedRotation(
                   turns: isExpanded ? 0 : 0.5,
                   duration: const Duration(milliseconds: 200),
-                  child: Icon(
-                    Icons.keyboard_arrow_up,
-                    color: Constants.OrangeColor,
+                  child: FaIcon(
+                    FontAwesomeIcons.chevronUp,
+                    color: Constants.secondaryColor,
                     size: 24,
                   ),
                 ),
@@ -250,7 +258,7 @@ class _DashboardState extends State<Dashboard> {
                           borderRadius: BorderRadius.circular(14),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.08),
+                              color: Constants.primaryColor.withOpacity(0.08),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -272,14 +280,11 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
-  // ✅ FIX: Properly handle asset paths without URL errors
   Widget _buildImageWidget(String imagePath, double size) {
-    // Clean up the path - remove file:// if present
     String cleanPath = imagePath.replaceFirst('file://', '').trim();
 
     debugPrint('📸 Loading image: $cleanPath');
 
-    // If it's an asset path, load as asset directly
     if (cleanPath.startsWith('assets/')) {
       return Image.asset(
         cleanPath,
@@ -293,7 +298,6 @@ class _DashboardState extends State<Dashboard> {
       );
     }
 
-    // If it's a network URL, load as network
     if (cleanPath.startsWith('http://') || cleanPath.startsWith('https://')) {
       return Image.network(
         cleanPath,
@@ -313,7 +317,6 @@ class _DashboardState extends State<Dashboard> {
       );
     }
 
-    // If path doesn't have protocol, treat as local asset
     debugPrint('📸 Treating as local asset: assets/images/$cleanPath');
     return Image.asset(
       cleanPath.startsWith('assets/') ? cleanPath : 'assets/images/PC.png',
@@ -332,8 +335,11 @@ class _DashboardState extends State<Dashboard> {
         color: Colors.grey.shade100,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: Icon(Icons.image_not_supported,
-          color: Colors.grey.shade400, size: size * 0.4),
+      child: FaIcon(
+        FontAwesomeIcons.image,
+        color: Colors.grey.shade400,
+        size: size * 0.4,
+      ),
     );
   }
 
@@ -342,7 +348,7 @@ class _DashboardState extends State<Dashboard> {
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: const Color(0xfffbf8f3),
+      backgroundColor: Constants.pageBackgroundColor,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -430,7 +436,6 @@ class _DashboardState extends State<Dashboard> {
                 ),
               ),
             ),
-            // ✅ FIX: Footer inside SafeArea
             SafeArea(
               top: false,
               child: Padding(
@@ -513,7 +518,7 @@ class _DashboardState extends State<Dashboard> {
                           );
                         }
                       },
-                      tabBackgroundColor: Constants.OrangeColor,
+                      tabBackgroundColor: Constants.secondaryColor,
                       gap: 8,
                       padding: const EdgeInsets.all(10),
                       tabs: const [
@@ -569,7 +574,7 @@ class _DashboardState extends State<Dashboard> {
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(20)),
             border: Border.all(
-              color: Constants.greyTextColor.withOpacity(0.3),
+              color: Constants.textSecondaryColor.withOpacity(0.3),
               width: 1.5,
             ),
             boxShadow: [
@@ -589,8 +594,8 @@ class _DashboardState extends State<Dashboard> {
               },
               child: widget.profile.isEmpty ||
                       widget.profile == 'assets/images/profileDefaultImg.jpg'
-                  ? Icon(
-                      Icons.person_rounded,
+                  ? FaIcon(
+                      FontAwesomeIcons.user,
                       size: 30,
                       color: Colors.grey.shade400,
                     )
@@ -609,7 +614,7 @@ class _DashboardState extends State<Dashboard> {
                 style: const TextStyle(
                   fontWeight: FontWeight.w500,
                   fontSize: 13,
-                  color: Color(0xff888888),
+                  color: Constants.textSecondaryColor,
                 ),
               ),
               const SizedBox(height: 2),
@@ -618,7 +623,7 @@ class _DashboardState extends State<Dashboard> {
                 style: const TextStyle(
                   fontWeight: FontWeight.w900,
                   fontSize: 20,
-                  color: Color(0xff1a1a1a),
+                  color: Constants.textPrimaryColor,
                   letterSpacing: -0.3,
                 ),
               ),
@@ -657,7 +662,7 @@ class _DashboardState extends State<Dashboard> {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color:  Colors.black,
+                    color: Colors.black.withOpacity(0.04),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -670,10 +675,10 @@ class _DashboardState extends State<Dashboard> {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.search_rounded,
+                    FaIcon(
+                      FontAwesomeIcons.magnifyingGlass,
                       color: const Color(0xffaaaaaa),
-                      size: 20,
+                      size: 18,
                     ),
                     const SizedBox(width: 10),
                     const Text(
@@ -693,11 +698,11 @@ class _DashboardState extends State<Dashboard> {
         const SizedBox(width: 8),
         Container(
           decoration: BoxDecoration(
-            gradient: Constants.orangeGradient,
+            gradient: Constants.buttonGradient,
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Constants.OrangeColor.withOpacity(0.25),
+                color: Constants.secondaryColor.withOpacity(0.25),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -722,10 +727,10 @@ class _DashboardState extends State<Dashboard> {
               },
               child: const Padding(
                 padding: EdgeInsets.all(10),
-                child: Icon(
-                  Icons.tune_rounded,
+                child: FaIcon(
+                  FontAwesomeIcons.sliders,
                   color: Colors.white,
-                  size: 22,
+                  size: 20,
                 ),
               ),
             ),
@@ -744,7 +749,7 @@ class _DashboardState extends State<Dashboard> {
             height: 50,
             child: Center(
               child: CircularProgressIndicator(
-                color: Constants.OrangeColor,
+                color: Constants.secondaryColor,
               ),
             ),
           );
@@ -767,7 +772,7 @@ class _DashboardState extends State<Dashboard> {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
                   decoration: BoxDecoration(
-                    gradient: isUserCity ? Constants.orangeGradient : null,
+                    gradient: isUserCity ? Constants.buttonGradient : null,
                     color: isUserCity ? null : Colors.white,
                     borderRadius: BorderRadius.circular(12),
                     border: !isUserCity
@@ -779,8 +784,8 @@ class _DashboardState extends State<Dashboard> {
                     boxShadow: [
                       BoxShadow(
                         color: isUserCity
-                            ? Constants.OrangeColor.withOpacity(0.2)
-                            :  Colors.black,
+                            ? Constants.secondaryColor.withOpacity(0.2)
+                            : Colors.black.withOpacity(0.04),
                         blurRadius: isUserCity ? 10 : 6,
                         offset: const Offset(0, 2),
                       ),
@@ -803,7 +808,7 @@ class _DashboardState extends State<Dashboard> {
                             fontWeight: FontWeight.w600,
                             color: isUserCity
                                 ? Colors.white
-                                : const Color(0xff999999),
+                                : Constants.textSecondaryColor,
                             letterSpacing: 0.1,
                           ),
                         ),
@@ -820,55 +825,54 @@ class _DashboardState extends State<Dashboard> {
   }
 
   Widget _buildDestinationCards() {
-  return SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    physics: const BouncingScrollPhysics(),
-    child: StreamBuilder(
-      stream: FirebaseFirestore.instance
-          .collection('destinationDetails')
-          .snapshots(),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) return const SizedBox.shrink();
-        var destinationData = snapshot.data?.docs ?? [];
-        if (destinationData.isEmpty) {
-          return const Center(child: Text('No destinations found.'));
-        }
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
+      child: StreamBuilder(
+        stream: FirebaseFirestore.instance
+            .collection('destinationDetails')
+            .snapshots(),
+        builder: (context, snapshot) {
+          if (!snapshot.hasData) return const SizedBox.shrink();
+          var destinationData = snapshot.data?.docs ?? [];
+          if (destinationData.isEmpty) {
+            return const Center(child: Text('No destinations found.'));
+          }
 
-        // ✅ FIX: Add proper padding for horizontal scroll
-        return Padding(
-          padding: const EdgeInsets.only(right: 16),
-          child: Row(
-            children: destinationData.map((doc) {
-              var data = doc.data();
-              String dID = doc.id;
-              String imagePath = data['imagePath'] ?? 'assets/images/PC.png';
-              
-              return GestureDetector(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => DestinationDetails(
-                      destinationID: dID,
-                      url: imagePath,
-                      userId: widget.userId,
+          return Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Row(
+              children: destinationData.map((doc) {
+                var data = doc.data();
+                String dID = doc.id;
+                String imagePath = data['imagePath'] ?? 'assets/images/PC.png';
+
+                return GestureDetector(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DestinationDetails(
+                        destinationID: dID,
+                        url: imagePath,
+                        userId: widget.userId,
+                      ),
                     ),
                   ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 12),
-                  child: DestinationCards(
-                    imgPath: imagePath,
-                    location: data['locationName'],
-                    city: data['city'],
-                    distance: data['distance'],
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: DestinationCards(
+                      imgPath: imagePath,
+                      location: data['locationName'],
+                      city: data['city'],
+                      distance: data['distance'],
+                    ),
                   ),
-                ),
-              );
-            }).toList(),
-          ),
-        );
-      },
-    ),
-  );
-}
+                );
+              }).toList(),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }

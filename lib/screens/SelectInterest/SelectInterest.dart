@@ -2,13 +2,14 @@ import 'package:citi_guide/Constants/constants.dart';
 import 'package:citi_guide/screens/Dashboard/dashboard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class SelectInterestPage extends StatefulWidget {
   final String userId;
   final String email;
   final String username;
   final String profile;
-  final String city; // ✅ city SelectCity se aayega
+  final String city;
 
   const SelectInterestPage({
     super.key,
@@ -30,37 +31,37 @@ class _SelectInterestPageState extends State<SelectInterestPage>
     {
       'title': 'Foodie Finds',
       'subtitle': 'Hidden cafes, street eats\n& iconic restaurants',
-      'icons': [Icons.local_cafe, Icons.fastfood],
+      'icons': [FontAwesomeIcons.mugSaucer, FontAwesomeIcons.utensils],
       'selected': false,
     },
     {
       'title': 'Peaceful Corners',
       'subtitle': 'Libraries, parks &\nquiet little escapes',
-      'icons': [Icons.menu_book, Icons.nature],
+      'icons': [FontAwesomeIcons.book, FontAwesomeIcons.tree],
       'selected': false,
     },
     {
       'title': 'Insta Worthy',
       'subtitle': 'Scenic views, aesthetic\nspots & street art',
-      'icons': [Icons.camera_alt, Icons.location_city],
+      'icons': [FontAwesomeIcons.camera, FontAwesomeIcons.city],
       'selected': false,
     },
     {
       'title': 'Geek Haven',
       'subtitle': 'Arcades, fandom spots\n& themed hangouts',
-      'icons': [Icons.sports_esports, Icons.terminal],
+      'icons': [FontAwesomeIcons.gamepad, FontAwesomeIcons.terminal],
       'selected': false,
     },
     {
       'title': 'City Beats',
       'subtitle': 'Concerts, open mics\n& live music vibes',
-      'icons': [Icons.music_note, Icons.mic],
+      'icons': [FontAwesomeIcons.music, FontAwesomeIcons.microphone],
       'selected': false,
     },
     {
       'title': 'Culture Trails',
       'subtitle': 'Museums, galleries &\nhistoric landmarks',
-      'icons': [Icons.theater_comedy, Icons.account_balance],
+      'icons': [FontAwesomeIcons.masksTheater, FontAwesomeIcons.landmark],
       'selected': false,
     },
   ];
@@ -93,13 +94,12 @@ class _SelectInterestPageState extends State<SelectInterestPage>
     });
   }
 
-  // ✅ Firestore mein interests aur city save karo
   Future<void> _onFinish() async {
     if (_selectedCount < 3) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text('Please select at least 3 interests'),
-          backgroundColor: Constants.OrangeColor,
+          backgroundColor: Constants.secondaryColor,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -112,20 +112,18 @@ class _SelectInterestPageState extends State<SelectInterestPage>
 
     setState(() => _isSaving = true);
 
-    // Selected interests ki list
     final List<String> selectedInterests = _interests
         .where((i) => i['selected'] == true)
         .map((i) => i['title'] as String)
         .toList();
 
     try {
-      // ✅ Firestore mein userId ke doc mein interests aur city update karo
       await FirebaseFirestore.instance
           .collection('users')
           .doc(widget.userId)
           .update({
-        'interests': selectedInterests, // ✅ interests list
-        'city': widget.city, // ✅ selected city
+        'interests': selectedInterests,
+        'city': widget.city,
       });
 
       debugPrint('Saved interests: $selectedInterests');
@@ -133,7 +131,6 @@ class _SelectInterestPageState extends State<SelectInterestPage>
 
       if (!mounted) return;
 
-      // ✅ Dashboard pe navigate karo
       Navigator.pushAndRemoveUntil(
         context,
         PageRouteBuilder(
@@ -158,7 +155,7 @@ class _SelectInterestPageState extends State<SelectInterestPage>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: const Text('Something went wrong. Try again!'),
-            backgroundColor: Constants.OrangeColor,
+            backgroundColor: Constants.secondaryColor,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -197,20 +194,20 @@ class _SelectInterestPageState extends State<SelectInterestPage>
           curve: Curves.easeInOut,
           decoration: BoxDecoration(
             color: isSelected
-                ? Constants.OrangeColor.withOpacity(0.08)
+                ? Constants.secondaryColor.withOpacity(0.08)
                 : Colors.white,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isSelected
-                  ? Constants.OrangeColor
+                  ? Constants.secondaryColor
                   : const Color(0xffe5e5e5),
               width: isSelected ? 2 : 1.3,
             ),
             boxShadow: [
               BoxShadow(
                 color: isSelected
-                    ? Constants.OrangeColor.withOpacity(0.12)
-                    :  Colors.black,
+                    ? Constants.secondaryColor.withOpacity(0.12)
+                    : Colors.black.withOpacity(0.04),
                 blurRadius: isSelected ? 10 : 6,
                 offset: Offset(0, isSelected ? 3 : 2),
                 spreadRadius: isSelected ? 0.5 : 0,
@@ -231,11 +228,11 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                           .map((iconData) => Padding(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 8),
-                                child: Icon(
+                                child: FaIcon(
                                   iconData,
                                   size: 24,
                                   color: isSelected
-                                      ? Constants.OrangeColor
+                                      ? Constants.secondaryColor
                                       : const Color(0xff888888),
                                 ),
                               ))
@@ -251,8 +248,8 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: isSelected
-                            ? Constants.OrangeColor
-                            : const Color(0xff2a2a2a),
+                            ? Constants.secondaryColor
+                            : Constants.textPrimaryColor,
                         letterSpacing: 0.1,
                       ),
                     ),
@@ -265,7 +262,7 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                       style: TextStyle(
                         fontSize: 12,
                         color: isSelected
-                            ? const Color(0xff777777)
+                            ? Constants.textSecondaryColor
                             : const Color(0xffaaaaaa),
                         height: 1.4,
                         fontWeight: FontWeight.w500,
@@ -287,18 +284,18 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                       width: 26,
                       height: 26,
                       decoration: BoxDecoration(
-                        gradient: Constants.orangeGradient,
+                        gradient: Constants.buttonGradient,
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: Constants.OrangeColor.withOpacity(0.3),
+                            color: Constants.secondaryColor.withOpacity(0.3),
                             blurRadius: 6,
                             offset: const Offset(0, 2),
                           ),
                         ],
                       ),
-                      child: const Icon(
-                        Icons.check_rounded,
+                      child: const FaIcon(
+                        FontAwesomeIcons.check,
                         color: Colors.white,
                         size: 14,
                       ),
@@ -312,17 +309,15 @@ class _SelectInterestPageState extends State<SelectInterestPage>
     );
   }
 
-  // ─── Build ────────────────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: Constants.pageBackgroundColor,
+      backgroundColor: Constants.backgroundColor,
       body: SafeArea(
         child: Column(
           children: [
-            // ─── Scrollable content ──────────────────────────────────
             Expanded(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
@@ -337,7 +332,7 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                       decoration: BoxDecoration(
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.11),
+                            color: Colors.black.withOpacity(0.08),
                             blurRadius: 18,
                             offset: const Offset(0, 6),
                             spreadRadius: 1,
@@ -348,10 +343,10 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                         Constants.mainLogo,
                         height: 190,
                         fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => Icon(
-                          Icons.map_outlined,
+                        errorBuilder: (_, __, ___) => FaIcon(
+                          FontAwesomeIcons.map,
                           size: 190,
-                          color: Constants.OrangeColor,
+                          color: Constants.secondaryColor,
                         ),
                       ),
                     ),
@@ -364,7 +359,7 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w900,
-                        color: const Color(0xff1a1a1a),
+                        color: Constants.textPrimaryColor,
                         letterSpacing: -0.3,
                       ),
                       textAlign: TextAlign.center,
@@ -378,7 +373,7 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 14,
-                        color: const Color(0xff888888),
+                        color: Constants.textSecondaryColor,
                         height: 1.6,
                         fontWeight: FontWeight.w500,
                       ),
@@ -421,7 +416,7 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                 height: 52,
                 decoration: BoxDecoration(
                   gradient: _selectedCount >= 3
-                      ? Constants.orangeGradient
+                      ? Constants.buttonGradient
                       : LinearGradient(
                           colors: [
                             const Color(0xffdddddd),
@@ -432,7 +427,7 @@ class _SelectInterestPageState extends State<SelectInterestPage>
                   boxShadow: _selectedCount >= 3
                       ? [
                           BoxShadow(
-                            color: Constants.OrangeColor.withOpacity(0.3),
+                            color: Constants.secondaryColor.withOpacity(0.3),
                             blurRadius: 12,
                             offset: const Offset(0, 4),
                           )

@@ -6,14 +6,17 @@ class BlueButton extends StatelessWidget {
   final double leftRightPadding;
   final Widget widget_;
   final Function OntapFunction;
-    final double topBottomMargin;
+  final double topBottomMargin;
   final double leftRightMargin;
+
   const BlueButton({
     super.key,
     required this.topBottomPadding,
     required this.leftRightPadding,
     required this.widget_,
-    required this.OntapFunction, required this.topBottomMargin, required this.leftRightMargin,
+    required this.OntapFunction,
+    required this.topBottomMargin,
+    required this.leftRightMargin,
   });
 
   @override
@@ -25,17 +28,18 @@ class BlueButton extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.symmetric(
           vertical: topBottomMargin,
-          horizontal: leftRightMargin
+          horizontal: leftRightMargin,
         ),
         decoration: BoxDecoration(
-          gradient: Constants.orangeGradient,
+          gradient: Constants.buttonGradient, // ✅ Luxury theme: Royal Blue → Teal
           borderRadius: BorderRadius.circular(Constants.buttonBorderRadius),
         ),
         child: Center(
           child: Padding(
             padding: EdgeInsets.symmetric(
-                vertical: topBottomPadding,
-                horizontal: leftRightPadding), // Adjust the padding as needed
+              vertical: topBottomPadding,
+              horizontal: leftRightPadding,
+            ),
             child: widget_,
           ),
         ),

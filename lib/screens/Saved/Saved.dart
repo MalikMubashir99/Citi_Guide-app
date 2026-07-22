@@ -6,6 +6,7 @@ import 'package:citi_guide/screens/SearchScreen/searchScreen.dart';
 import 'package:citi_guide/screens/profile/profile.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 
 class SavedScreen extends StatefulWidget {
@@ -81,8 +82,11 @@ class _SavedScreenState extends State<SavedScreen> {
         SnackBar(
           content: Row(
             children: [
-              const Icon(Icons.star_border_rounded,
-                  color: Colors.white, size: 18),
+              const FaIcon(
+                FontAwesomeIcons.star,
+                color: Colors.white,
+                size: 16,
+              ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -95,7 +99,7 @@ class _SavedScreenState extends State<SavedScreen> {
               ),
             ],
           ),
-          backgroundColor: Constants.OrangeColor,
+          backgroundColor: Constants.secondaryColor,
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
           shape:
@@ -114,7 +118,7 @@ class _SavedScreenState extends State<SavedScreen> {
     final isSmallScreen = size.height < 700;
 
     return Scaffold(
-      backgroundColor: const Color(0xfffbf8f3),
+      backgroundColor: Constants.pageBackgroundColor,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -129,7 +133,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color:  Colors.black,
+                    color: Colors.black.withOpacity(0.05),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -152,13 +156,13 @@ class _SavedScreenState extends State<SavedScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xfffbf8f3),
+                        color: Constants.pageBackgroundColor,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Icon(
-                        Icons.arrow_back_ios_rounded,
+                      child: FaIcon(
+                        FontAwesomeIcons.arrowLeft,
                         size: 18,
-                        color: Constants.OrangeColor,
+                        color: Constants.secondaryColor,
                       ),
                     ),
                   ),
@@ -171,7 +175,7 @@ class _SavedScreenState extends State<SavedScreen> {
                         style: TextStyle(
                           fontSize: isSmallScreen ? 18 : 22,
                           fontWeight: FontWeight.w900,
-                          color: const Color(0xff1a1a1a),
+                          color: Constants.textPrimaryColor,
                           letterSpacing: -0.3,
                         ),
                       ),
@@ -180,7 +184,7 @@ class _SavedScreenState extends State<SavedScreen> {
                         height: 2.5,
                         width: 50,
                         decoration: BoxDecoration(
-                          gradient: Constants.orangeGradient,
+                          gradient: Constants.buttonGradient,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -194,11 +198,11 @@ class _SavedScreenState extends State<SavedScreen> {
                       vertical: isSmallScreen ? 6 : 8,
                     ),
                     decoration: BoxDecoration(
-                      gradient: Constants.orangeGradient,
+                      gradient: Constants.buttonGradient,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(
-                      Icons.bookmark_rounded,
+                    child: FaIcon(
+                      FontAwesomeIcons.bookmark,
                       size: isSmallScreen ? 16 : 20,
                       color: Colors.white,
                     ),
@@ -215,7 +219,7 @@ class _SavedScreenState extends State<SavedScreen> {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Center(
                       child: CircularProgressIndicator(
-                        color: Constants.OrangeColor,
+                        color: Constants.secondaryColor,
                         strokeWidth: 2,
                       ),
                     );
@@ -229,18 +233,18 @@ class _SavedScreenState extends State<SavedScreen> {
                           Container(
                             padding: const EdgeInsets.all(24),
                             decoration: BoxDecoration(
-                              gradient: Constants.orangeGradient,
+                              gradient: Constants.buttonGradient,
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Constants.OrangeColor.withOpacity(0.2),
+                                  color: Constants.secondaryColor.withOpacity(0.2),
                                   blurRadius: 20,
                                   spreadRadius: 5,
                                 ),
                               ],
                             ),
-                            child: Icon(
-                              Icons.bookmark_border_rounded,
+                            child: FaIcon(
+                              FontAwesomeIcons.bookmark,
                               size: 50,
                               color: Colors.white,
                             ),
@@ -249,7 +253,7 @@ class _SavedScreenState extends State<SavedScreen> {
                           Text(
                             'No Saved Places Yet!',
                             style: TextStyle(
-                              color: const Color(0xff1a1a1a),
+                              color: Constants.textPrimaryColor,
                               fontSize: isSmallScreen ? 16 : 18,
                               fontWeight: FontWeight.w900,
                               letterSpacing: -0.2,
@@ -262,7 +266,7 @@ class _SavedScreenState extends State<SavedScreen> {
                               'Start exploring and save your favorite destinations',
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: const Color(0xff999999),
+                                color: Constants.textSecondaryColor,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
                                 height: 1.5,
@@ -411,7 +415,7 @@ class _SavedScreenState extends State<SavedScreen> {
                     );
                   }
                 },
-                tabBackgroundColor: Constants.OrangeColor,
+                tabBackgroundColor: Constants.secondaryColor,
                 gap: 8,
                 padding: const EdgeInsets.all(10),
                 tabs: const [
@@ -541,27 +545,25 @@ class _SavedScreenState extends State<SavedScreen> {
             right: 10,
             child: GestureDetector(
               onTap: () {
-                // Stop propagation to parent GestureDetector
-                // This ensures only unsave happens, no navigation
                 _unsave(destinationId, locationName);
               },
               child: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  gradient: Constants.orangeGradient,
+                  gradient: Constants.buttonGradient,
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Constants.OrangeColor.withOpacity(0.3),
+                      color: Constants.secondaryColor.withOpacity(0.3),
                       blurRadius: 8,
                       spreadRadius: 1,
                     ),
                   ],
                 ),
-                child: const Icon(
-                  Icons.star_rounded,
+                child: const FaIcon(
+                  FontAwesomeIcons.solidStar,
                   color: Colors.white,
-                  size: 18,
+                  size: 16,
                 ),
               ),
             ),
@@ -606,8 +608,8 @@ class _SavedScreenState extends State<SavedScreen> {
   Widget _cardFallback() {
     return Container(
       color: Colors.grey.shade200,
-      child: Icon(
-        Icons.image_not_supported_rounded,
+      child: FaIcon(
+        FontAwesomeIcons.image,
         color: Colors.grey.shade400,
         size: 40,
       ),

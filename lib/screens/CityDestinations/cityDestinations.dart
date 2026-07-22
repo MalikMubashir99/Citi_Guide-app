@@ -4,6 +4,7 @@ import 'package:citi_guide/widgets/card.dart';
 import 'package:citi_guide/widgets/transparentButton.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class CityDestinations extends StatefulWidget {
   final String userId;
@@ -27,9 +28,9 @@ class _CityDestinationsState extends State<CityDestinations> {
     final horizontalPadding = size.width * 0.05;
 
     return Scaffold(
-      backgroundColor: Constants.whiteColor,
+      backgroundColor: Constants.backgroundColor,
       appBar: AppBar(
-        backgroundColor: Constants.redColor,
+        backgroundColor: Constants.secondaryColor, // ✅ Royal Blue
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
@@ -65,7 +66,7 @@ class _CityDestinationsState extends State<CityDestinations> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 32),
                       child: CircularProgressIndicator(
-                        color: Constants.redColor,
+                        color: Constants.secondaryColor, // ✅ Royal Blue
                         strokeWidth: 2.5,
                       ),
                     ),
@@ -92,8 +93,8 @@ class _CityDestinationsState extends State<CityDestinations> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.location_off_outlined,
+                          FaIcon(
+                            FontAwesomeIcons.mapLocationDot,
                             size: isSmallScreen ? 50 : 60,
                             color: Colors.grey.shade300,
                           ),
@@ -103,7 +104,7 @@ class _CityDestinationsState extends State<CityDestinations> {
                             style: TextStyle(
                               fontSize: isSmallScreen ? 14 : 16,
                               fontWeight: FontWeight.w600,
-                              color: Colors.grey.shade600,
+                              color: Constants.textSecondaryColor,
                             ),
                           ),
                           SizedBox(height: isSmallScreen ? 6 : 8),
@@ -129,7 +130,6 @@ class _CityDestinationsState extends State<CityDestinations> {
                       var doc = destinationData[index];
                       var data = doc.data() as Map<String, dynamic>;
 
-                      // ✅ Debug print
                       debugPrint('Doc $index data: $data');
 
                       String imagePath =
@@ -166,7 +166,7 @@ class _CityDestinationsState extends State<CityDestinations> {
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.08),
+                                  color: Constants.primaryColor.withOpacity(0.08),
                                   blurRadius: 12,
                                   offset: const Offset(0, 4),
                                 ),
@@ -223,9 +223,9 @@ class _CityDestinationsState extends State<CityDestinations> {
                                                 mainAxisSize:
                                                     MainAxisSize.min,
                                                 children: [
-                                                  Icon(
-                                                    Icons
-                                                        .location_on_outlined,
+                                                  FaIcon(
+                                                    FontAwesomeIcons
+                                                        .locationDot,
                                                     color: Colors.white,
                                                     size: isSmallScreen
                                                         ? 10
@@ -259,13 +259,13 @@ class _CityDestinationsState extends State<CityDestinations> {
                                                 vertical: isSmallScreen ? 4 : 5,
                                               ),
                                               decoration: BoxDecoration(
-                                                color: Constants.redColor
+                                                color: Constants.secondaryColor
                                                     .withOpacity(0.9),
                                                 borderRadius:
                                                     BorderRadius.circular(20),
                                                 boxShadow: [
                                                   BoxShadow(
-                                                    color: Constants.redColor
+                                                    color: Constants.secondaryColor
                                                         .withOpacity(0.5),
                                                     blurRadius: 6,
                                                   ),
@@ -275,8 +275,9 @@ class _CityDestinationsState extends State<CityDestinations> {
                                                 mainAxisSize:
                                                     MainAxisSize.min,
                                                 children: [
-                                                  Icon(
-                                                    Icons.directions_walk,
+                                                  FaIcon(
+                                                    FontAwesomeIcons
+                                                        .locationArrow,
                                                     color: Colors.white,
                                                     size: isSmallScreen
                                                         ? 10
@@ -379,7 +380,7 @@ class _CityDestinationsState extends State<CityDestinations> {
             color: Colors.grey.shade100,
             child: Center(
               child: CircularProgressIndicator(
-                color: Constants.redColor,
+                color: Constants.secondaryColor,
                 strokeWidth: 2,
               ),
             ),
@@ -418,13 +419,13 @@ class _CityDestinationsState extends State<CityDestinations> {
   // ── Image Fallback ──────────────────────────────────────────────────────
   Widget _imageFallback(String reason) {
     return Container(
-      decoration: BoxDecoration(gradient: Constants.redGradient),
+      decoration: BoxDecoration(gradient: Constants.buttonGradient), // ✅ Royal Blue → Teal
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.image_not_supported_outlined,
+            FaIcon(
+              FontAwesomeIcons.image,
               size: 48,
               color: Colors.white.withOpacity(0.5),
             ),

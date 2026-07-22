@@ -1,6 +1,7 @@
 import 'package:citi_guide/Constants/constants.dart';
 import 'package:citi_guide/screens/SignUpPages/signUp1.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class FifthSplashScreen extends StatefulWidget {
   const FifthSplashScreen({super.key});
@@ -64,7 +65,7 @@ class _FifthSplashScreenState extends State<FifthSplashScreen>
     final isSmallScreen = size.height < 700;
 
     return Scaffold(
-      backgroundColor: Constants.splashScreenPageColor,
+      backgroundColor: Constants.backgroundColor,
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -101,7 +102,7 @@ class _FifthSplashScreenState extends State<FifthSplashScreen>
                       Text(
                         'Welcome to CityGuide',
                         style: TextStyle(
-                          color: const Color(0xff1a1a1a),
+                          color: Constants.textPrimaryColor,
                           fontSize: isSmallScreen ? 26 : 32,
                           fontWeight: FontWeight.w900,
                           letterSpacing: -0.5,
@@ -115,7 +116,7 @@ class _FifthSplashScreenState extends State<FifthSplashScreen>
                       Text(
                         'Discover amazing destinations and explore local favorites',
                         style: TextStyle(
-                          color: const Color(0xff999999),
+                          color: Constants.textSecondaryColor,
                           fontSize: isSmallScreen ? 12 : 14,
                           fontWeight: FontWeight.w500,
                           height: 1.6,
@@ -146,11 +147,11 @@ class _FifthSplashScreenState extends State<FifthSplashScreen>
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: Constants.orangeGradient,
+        gradient: Constants.buttonGradient,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Constants.OrangeColor.withOpacity(0.2),
+            color: Constants.secondaryColor.withOpacity(0.3),
             blurRadius: 12,
             offset: const Offset(0, 4),
             spreadRadius: 0,
@@ -185,8 +186,8 @@ class _FifthSplashScreenState extends State<FifthSplashScreen>
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Icon(
-                  Icons.arrow_forward_rounded,
+                const FaIcon(
+                  FontAwesomeIcons.arrowRight,
                   color: Colors.white,
                   size: 20,
                 ),

@@ -4,6 +4,7 @@ import 'package:citi_guide/screens/Cities/SelectCity.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class SignUp2 extends StatefulWidget {
   const SignUp2({super.key});
@@ -33,10 +34,10 @@ class _SignUp2State extends State<SignUp2> {
     return null;
   }
 
-  void successMessage(String successMsg) {
+  void showMessage(String msg) {
     final snackBar = SnackBar(
-      content: Text(successMsg),
-      backgroundColor: Constants.OrangeColor,
+      content: Text(msg),
+      backgroundColor: Constants.secondaryColor,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       margin: const EdgeInsets.all(16),
@@ -69,9 +70,11 @@ class _SignUp2State extends State<SignUp2> {
         'username': username.trim(),
         'role': 'user',
         'profile': 'assets/images/profileDefaultImg.jpg',
+        'city': '',
+        'interests': [],
       });
 
-      successMessage('Account Created Successfully');
+      showMessage('Account Created Successfully');
 
       if (!mounted) return;
 
@@ -105,10 +108,10 @@ class _SignUp2State extends State<SignUp2> {
           errorMsg = 'Sign up failed. Please try again.';
           print('FirebaseAuthException: ${e.code} — ${e.message}');
       }
-      successMessage(errorMsg);
+      showMessage(errorMsg);
     } catch (e) {
       print('Signup error: $e');
-      successMessage('Something went wrong. Please try again.');
+      showMessage('Something went wrong. Please try again.');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -120,7 +123,7 @@ class _SignUp2State extends State<SignUp2> {
     final isSmallScreen = size.height < 700;
 
     return Scaffold(
-      backgroundColor: const Color(0xfffbf8f3),
+      backgroundColor: Constants.backgroundColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -149,6 +152,7 @@ class _SignUp2State extends State<SignUp2> {
                             child: Image.asset(
                               Constants.appLogo,
                               height: isSmallScreen ? 36 : 40,
+                              color: Constants.primaryColor,
                             ),
                           ),
 
@@ -158,7 +162,7 @@ class _SignUp2State extends State<SignUp2> {
                           Text(
                             "Create account",
                             style: TextStyle(
-                              color: const Color(0xff1a1a1a),
+                              color: Constants.textPrimaryColor,
                               fontSize: isSmallScreen ? 26 : 28,
                               fontWeight: FontWeight.w900,
                               letterSpacing: -0.5,
@@ -168,10 +172,10 @@ class _SignUp2State extends State<SignUp2> {
                           SizedBox(height: isSmallScreen ? 20 : 28),
 
                           // ── Username Label ──
-                          const Text(
+                          Text(
                             "Username",
                             style: TextStyle(
-                              color: Color(0xff888888),
+                              color: Constants.textSecondaryColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
@@ -181,7 +185,7 @@ class _SignUp2State extends State<SignUp2> {
 
                           // ── Username Field ──
                           TextFormField(
-                            cursorColor: Constants.OrangeColor,
+                            cursorColor: Constants.secondaryColor,
                             controller: username,
                             validator: (val) => val!.length < 3
                                 ? 'Username should be atleast 3 characters'
@@ -199,7 +203,7 @@ class _SignUp2State extends State<SignUp2> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Constants.OrangeColor,
+                                  color: Constants.secondaryColor,
                                   width: 1.5,
                                 ),
                                 borderRadius: BorderRadius.circular(12),
@@ -217,7 +221,7 @@ class _SignUp2State extends State<SignUp2> {
                               ),
                             ),
                             style: const TextStyle(
-                              color: Color(0xff1a1a1a),
+                              color: Constants.textPrimaryColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
                             ),
@@ -226,10 +230,10 @@ class _SignUp2State extends State<SignUp2> {
                           SizedBox(height: isSmallScreen ? 16 : 20),
 
                           // ── Email Label ──
-                          const Text(
+                          Text(
                             "Email",
                             style: TextStyle(
-                              color: Color(0xff888888),
+                              color: Constants.textSecondaryColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
@@ -239,7 +243,7 @@ class _SignUp2State extends State<SignUp2> {
 
                           // ── Email Field ──
                           TextFormField(
-                            cursorColor: Constants.OrangeColor,
+                            cursorColor: Constants.secondaryColor,
                             controller: email,
                             validator: validateEmail,
                             keyboardType: TextInputType.emailAddress,
@@ -255,7 +259,7 @@ class _SignUp2State extends State<SignUp2> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Constants.OrangeColor,
+                                  color: Constants.secondaryColor,
                                   width: 1.5,
                                 ),
                                 borderRadius: BorderRadius.circular(12),
@@ -273,7 +277,7 @@ class _SignUp2State extends State<SignUp2> {
                               ),
                             ),
                             style: const TextStyle(
-                              color: Color(0xff1a1a1a),
+                              color: Constants.textPrimaryColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
                             ),
@@ -282,10 +286,10 @@ class _SignUp2State extends State<SignUp2> {
                           SizedBox(height: isSmallScreen ? 16 : 20),
 
                           // ── Password Label ──
-                          const Text(
+                          Text(
                             "Password",
                             style: TextStyle(
-                              color: Color(0xff888888),
+                              color: Constants.textSecondaryColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
@@ -295,7 +299,7 @@ class _SignUp2State extends State<SignUp2> {
 
                           // ── Password Field ──
                           TextFormField(
-                            cursorColor: Constants.OrangeColor,
+                            cursorColor: Constants.secondaryColor,
                             controller: pwd,
                             keyboardType: TextInputType.text,
                             validator: validatePwd,
@@ -312,7 +316,7 @@ class _SignUp2State extends State<SignUp2> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Constants.OrangeColor,
+                                  color: Constants.secondaryColor,
                                   width: 1.5,
                                 ),
                                 borderRadius: BorderRadius.circular(12),
@@ -325,10 +329,10 @@ class _SignUp2State extends State<SignUp2> {
                                 fontSize: 13,
                               ),
                               suffixIcon: IconButton(
-                                icon: Icon(
+                                icon: FaIcon(
                                   _isObscured
-                                      ? Icons.visibility_off_rounded
-                                      : Icons.visibility_rounded,
+                                      ? FontAwesomeIcons.eyeSlash
+                                      : FontAwesomeIcons.eye,
                                   color: const Color(0xff999999),
                                   size: 18,
                                 ),
@@ -341,7 +345,7 @@ class _SignUp2State extends State<SignUp2> {
                               ),
                             ),
                             style: const TextStyle(
-                              color: Color(0xff1a1a1a),
+                              color: Constants.textPrimaryColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
                             ),
@@ -352,17 +356,17 @@ class _SignUp2State extends State<SignUp2> {
                           // ── Terms Agreement ──
                           Row(
                             children: [
-                              Icon(
-                                Icons.verified_rounded,
+                              FaIcon(
+                                FontAwesomeIcons.circleCheck,
                                 size: isSmallScreen ? 16 : 18,
-                                color: Constants.OrangeColor,
+                                color: Constants.secondaryColor,
                               ),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   "I accept the term and privacy policy",
                                   style: TextStyle(
-                                    color: const Color(0xff888888),
+                                    color: Constants.textSecondaryColor,
                                     fontSize: isSmallScreen ? 11 : 12,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -377,12 +381,12 @@ class _SignUp2State extends State<SignUp2> {
                           Container(
                             width: double.infinity,
                             decoration: BoxDecoration(
-                              gradient: Constants.orangeGradient,
+                              gradient: Constants.buttonGradient,
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
                                   color:
-                                      Constants.OrangeColor.withOpacity(0.3),
+                                      Constants.secondaryColor.withOpacity(0.3),
                                   blurRadius: 12,
                                   offset: const Offset(0, 4),
                                 ),
@@ -446,10 +450,10 @@ class _SignUp2State extends State<SignUp2> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Text(
+                                Text(
                                   "Already have an account?",
                                   style: TextStyle(
-                                    color: Color(0xff888888),
+                                    color: Constants.textSecondaryColor,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -462,10 +466,10 @@ class _SignUp2State extends State<SignUp2> {
                                       builder: (context) => const Login(),
                                     ),
                                   ),
-                                  child: const Text(
+                                  child: Text(
                                     "Log in",
                                     style: TextStyle(
-                                      color: Color(0xff1a1a1a),
+                                      color: Constants.secondaryColor,
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                       decoration: TextDecoration.underline,

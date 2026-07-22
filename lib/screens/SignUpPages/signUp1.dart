@@ -4,6 +4,7 @@ import 'package:citi_guide/screens/Dashboard/dashboard.dart';
 import 'package:citi_guide/screens/Login/login.dart';
 import 'package:citi_guide/screens/SignUpPages/signUp2.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -18,7 +19,7 @@ class SignUp1 extends StatefulWidget {
 
 class _SignUp1State extends State<SignUp1> {
   bool _isLoading = false;
-  final GoogleSignIn _googleSignIn = GoogleSignIn(scopes: ['email']);
+  final GoogleSignIn _googleSignIn = GoogleSignIn.standard(scopes: ['email']);
 
   // ── Handle Firestore user sync for Google Sign-Up ──
   Future<void> _handleFirestoreUserSync(User user) async {
@@ -75,7 +76,7 @@ class _SignUp1State extends State<SignUp1> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: Constants.OrangeColor,
+        backgroundColor: Constants.secondaryColor,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         margin: const EdgeInsets.all(16),
@@ -135,7 +136,7 @@ class _SignUp1State extends State<SignUp1> {
     final isSmallScreen = size.height < 700;
 
     return Scaffold(
-      backgroundColor: Constants.splashScreenPageColor,
+      backgroundColor: Constants.backgroundColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -165,10 +166,10 @@ class _SignUp1State extends State<SignUp1> {
                           child: Image.asset(
                             Constants.mainLogo,
                             fit: BoxFit.contain,
-                            errorBuilder: (_, __, ___) => Icon(
-                              Icons.map_outlined,
+                            errorBuilder: (_, __, ___) => FaIcon(
+                              FontAwesomeIcons.map,
                               size: isSmallScreen ? 130 : 160,
-                              color: Constants.OrangeColor,
+                              color: Constants.secondaryColor,
                             ),
                           ),
                         ),
@@ -178,7 +179,7 @@ class _SignUp1State extends State<SignUp1> {
                           "Discover Amazing Places",
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: const Color(0xff1a1a1a),
+                            color: Constants.textPrimaryColor,
                             fontSize: isSmallScreen ? 24 : 28,
                             fontWeight: FontWeight.w900,
                             letterSpacing: -0.5,
@@ -191,7 +192,7 @@ class _SignUp1State extends State<SignUp1> {
                         Text(
                           "Explore local destinations, save your favorites, and create unforgettable memories",
                           style: TextStyle(
-                            color: const Color(0xff888888),
+                            color: Constants.textSecondaryColor,
                             fontSize: isSmallScreen ? 12 : 13,
                             fontWeight: FontWeight.w500,
                             height: 1.6,
@@ -215,7 +216,7 @@ class _SignUp1State extends State<SignUp1> {
                         // ── Apple Button ──
                         _buildAuthButton(
                           label: "Continue with Apple",
-                          icon: Icons.apple_rounded,
+                          icon: FontAwesomeIcons.apple,
                           onTap: () => debugPrint("Apple Sign-Up"),
                           isSmallScreen: isSmallScreen,
                         ),
@@ -225,7 +226,7 @@ class _SignUp1State extends State<SignUp1> {
                         // ── Email Button ──
                         _buildAuthButton(
                           label: "Continue with Email",
-                          icon: Icons.mail_rounded,
+                          icon: FontAwesomeIcons.envelope,
                           onTap: () {
                             Navigator.push(
                               context,
@@ -252,10 +253,10 @@ class _SignUp1State extends State<SignUp1> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
+                  Text(
                     "Already have an account?",
                     style: TextStyle(
-                      color: Color(0xff888888),
+                      color: Constants.textSecondaryColor,
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                     ),
@@ -270,10 +271,10 @@ class _SignUp1State extends State<SignUp1> {
                         ),
                       );
                     },
-                    child: const Text(
+                    child: Text(
                       "Log in",
                       style: TextStyle(
-                        color: Color(0xff1a1a1a),
+                        color: Constants.secondaryColor,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         decoration: TextDecoration.underline,
@@ -298,12 +299,11 @@ class _SignUp1State extends State<SignUp1> {
     required bool isSmallScreen,
   }) {
     final isGoogleButton = label.contains("Google");
-    final isAppleButton = label.contains("Apple");
 
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: isGoogleButton ? Constants.orangeGradient : null,
+        gradient: isGoogleButton ? Constants.buttonGradient : null,
         color: isGoogleButton ? null : Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: !isGoogleButton
@@ -315,7 +315,7 @@ class _SignUp1State extends State<SignUp1> {
         boxShadow: [
           BoxShadow(
             color: isGoogleButton
-                ? Constants.OrangeColor.withOpacity(0.2)
+                ? Constants.secondaryColor.withOpacity(0.2)
                 : Colors.black.withOpacity(0.05),
             blurRadius: isGoogleButton ? 12 : 8,
             offset: const Offset(0, 2),
@@ -342,9 +342,9 @@ class _SignUp1State extends State<SignUp1> {
                     width: isSmallScreen ? 18 : 20,
                   )
                 else if (!isLoading && icon is IconData)
-                  Icon(
+                  FaIcon(
                     icon,
-                    color: isGoogleButton ? Colors.white : const Color(0xff1a1a1a),
+                    color: isGoogleButton ? Colors.white : Constants.textPrimaryColor,
                     size: isSmallScreen ? 18 : 20,
                   ),
                 if (!isLoading) SizedBox(width: isSmallScreen ? 8 : 10),
@@ -353,7 +353,7 @@ class _SignUp1State extends State<SignUp1> {
                     height: isSmallScreen ? 18 : 20,
                     width: isSmallScreen ? 18 : 20,
                     child: CircularProgressIndicator(
-                      color: isGoogleButton ? Colors.white : Constants.OrangeColor,
+                      color: isGoogleButton ? Colors.white : Constants.secondaryColor,
                       strokeWidth: 2,
                     ),
                   )
@@ -363,7 +363,7 @@ class _SignUp1State extends State<SignUp1> {
                     style: TextStyle(
                       fontSize: isSmallScreen ? 13 : 14,
                       color:
-                          isGoogleButton ? Colors.white : const Color(0xff1a1a1a),
+                          isGoogleButton ? Colors.white : Constants.textPrimaryColor,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

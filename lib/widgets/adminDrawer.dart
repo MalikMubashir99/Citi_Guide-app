@@ -1,5 +1,6 @@
 import 'package:citi_guide/Constants/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class AdminDrawerItem extends StatelessWidget {
   final IconData icon;
@@ -12,7 +13,7 @@ class AdminDrawerItem extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.onTap,
-    this.isRed = false, // Default value yahan assign hogi
+    this.isRed = false,
   });
 
   @override
@@ -24,12 +25,12 @@ class AdminDrawerItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: isRed
               ? Colors.red.withOpacity(0.1)
-              : Constants.OrangeColor.withOpacity(0.1),
+              : Constants.secondaryColor.withOpacity(0.1),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Icon(
+        child: FaIcon(
           icon,
-          color: isRed ? Colors.red : Constants.OrangeColor,
+          color: isRed ? Colors.red : Constants.secondaryColor,
           size: 20,
         ),
       ),
@@ -38,11 +39,11 @@ class AdminDrawerItem extends StatelessWidget {
         style: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w600,
-          color: isRed ? Colors.red : Colors.black87,
+          color: isRed ? Colors.red : Constants.textPrimaryColor,
         ),
       ),
-      trailing: Icon(
-        Icons.arrow_forward_ios,
+      trailing: FaIcon(
+        FontAwesomeIcons.chevronRight,
         size: 14,
         color: Colors.grey.shade400,
       ),

@@ -2,11 +2,13 @@ import 'package:citi_guide/Constants/constants.dart';
 import 'package:citi_guide/screens/map/map_page.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class DestinationDetails extends StatefulWidget {
   final String destinationID;
   final String url;
-  final String userId; // ✅ save/unsave ke liye
+  final String userId;
+
   const DestinationDetails({
     super.key,
     required this.destinationID,
@@ -72,7 +74,6 @@ class _DestinationDetailsState extends State<DestinationDetails> {
         _showSnack('$locationName removed', saved: false);
       }
     } catch (e) {
-      // revert on error
       setState(() => _isSaved = !_isSaved);
       debugPrint('Save error: $e');
     }
@@ -84,8 +85,8 @@ class _DestinationDetailsState extends State<DestinationDetails> {
       SnackBar(
         content: Row(
           children: [
-            Icon(
-              saved ? Icons.bookmark_added : Icons.bookmark_remove,
+            FaIcon(
+              saved ? FontAwesomeIcons.solidBookmark : FontAwesomeIcons.bookmark,
               color: Colors.white,
               size: 16,
             ),
@@ -95,7 +96,7 @@ class _DestinationDetailsState extends State<DestinationDetails> {
                     const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
           ],
         ),
-        backgroundColor: saved ? Constants.OrangeColor : Colors.grey.shade700,
+        backgroundColor: saved ? Constants.secondaryColor : Colors.grey.shade700,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -116,12 +117,12 @@ class _DestinationDetailsState extends State<DestinationDetails> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Constants.greyColor, width: 1.2),
+          border: Border.all(color: Constants.borderColor, width: 1.2),
           boxShadow: const [
             BoxShadow(
-              color:  Colors.black,
+              color: Colors.black12,
               blurRadius: 8,
-              offset:  Offset(0, 2),
+              offset: Offset(0, 2),
             ),
           ],
         ),
@@ -130,7 +131,7 @@ class _DestinationDetailsState extends State<DestinationDetails> {
           children: [
             Row(
               children: [
-                Icon(icon, color: Constants.OrangeColor, size: 16),
+                FaIcon(icon, color: Constants.secondaryColor, size: 16),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
@@ -138,7 +139,7 @@ class _DestinationDetailsState extends State<DestinationDetails> {
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: Colors.black87,
+                      color: Constants.textPrimaryColor,
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -151,7 +152,7 @@ class _DestinationDetailsState extends State<DestinationDetails> {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Constants.greyTextColor,
+                color: Constants.textSecondaryColor,
               ),
             ),
           ],
@@ -166,7 +167,7 @@ class _DestinationDetailsState extends State<DestinationDetails> {
     final screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      backgroundColor: Constants.greyColor,
+      backgroundColor: Constants.pageBackgroundColor,
       body: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
         stream: FirebaseFirestore.instance
             .collection('destinationDetails')
@@ -176,7 +177,7 @@ class _DestinationDetailsState extends State<DestinationDetails> {
           if (!snapshot.hasData) {
             return Center(
               child: CircularProgressIndicator(
-                color: Constants.redColor,
+                color: Constants.secondaryColor,
                 strokeWidth: 2.5,
               ),
             );
@@ -190,18 +191,14 @@ class _DestinationDetailsState extends State<DestinationDetails> {
 
           // Parse lat/lng
           final String locationString = data['location'] ?? '0,0';
-final List<String> latLngList = locationString.split(',');
-final double latitude = double.tryParse(latLngList[0].trim()) ?? 0;
-final double longitude = double.tryParse(
-    latLngList.length > 1 ? latLngList[1].trim() : '0') ?? 0;
+          final List<String> latLngList = locationString.split(',');
+          final double latitude = double.tryParse(latLngList[0].trim()) ?? 0;
+          final double longitude = double.tryParse(
+              latLngList.length > 1 ? latLngList[1].trim() : '0') ?? 0;
 
-// ADD THESE DEBUG PRINTS:
-debugPrint('📍 Raw location: "$locationString"');
-debugPrint('📍 Split: lat="${latLngList[0]}", lng="${latLngList.length > 1 ? latLngList[1] : 'MISSING'}"');
-debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
-
-// Debug:
-          debugPrint('🗺️ Location: lat=$latitude, lng=$longitude');
+          debugPrint('📍 Raw location: "$locationString"');
+          debugPrint('📍 Split: lat="${latLngList[0]}", lng="${latLngList.length > 1 ? latLngList[1] : 'MISSING'}"');
+          debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
 
           final String locationName = data['locationName'] ?? '';
           final String city = data['city'] ?? '';
@@ -218,9 +215,8 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                 expandedHeight: 300,
                 pinned: true,
                 elevation: 0,
-                backgroundColor: Constants.OrangeColor,
+                backgroundColor: Constants.secondaryColor,
                 iconTheme: const IconThemeData(color: Colors.white),
-                // ✅ Save button top-right
                 actions: [
                   Padding(
                     padding: const EdgeInsets.only(right: 14),
@@ -241,22 +237,22 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                               height: 38,
                               decoration: BoxDecoration(
                                 color: _isSaved
-                                    ? Constants.OrangeColor
+                                    ? Constants.secondaryColor
                                     : Colors.black,
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: _isSaved
-                                      ? Constants.OrangeColor
+                                      ? Constants.secondaryColor
                                       : Colors.white,
                                   width: 1.5,
                                 ),
                               ),
                               child: AnimatedSwitcher(
                                 duration: const Duration(milliseconds: 200),
-                                child: Icon(
+                                child: FaIcon(
                                   _isSaved
-                                      ? Icons.bookmark
-                                      : Icons.bookmark_border_rounded,
+                                      ? FontAwesomeIcons.solidBookmark
+                                      : FontAwesomeIcons.bookmark,
                                   key: ValueKey(_isSaved),
                                   color: Colors.white,
                                   size: 18,
@@ -276,12 +272,12 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                         widget.url,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => Container(
-                          decoration:
-                              BoxDecoration(gradient: Constants.redGradient),
+                          decoration: BoxDecoration(
+                              gradient: Constants.buttonGradient),
                         ),
                       ),
                       // Gradient overlay
-                      const DecoratedBox  (
+                      const DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
@@ -304,7 +300,7 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            // City + distance badges
+                            // City badge
                             Row(
                               children: [
                                 Container(
@@ -317,8 +313,11 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      const Icon(Icons.location_on_outlined,
-                                          color: Colors.white, size: 11),
+                                      const FaIcon(
+                                        FontAwesomeIcons.locationDot,
+                                        color: Colors.white,
+                                        size: 11,
+                                      ),
                                       const SizedBox(width: 3),
                                       Text(
                                         city,
@@ -334,28 +333,11 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                               ],
                             ),
                             const SizedBox(height: 8),
-                            // Text(
-                            //   locationName,
-                            //   style: const TextStyle(
-                            //     color: Colors.white,
-                            //     fontSize: 22,
-                            //     fontWeight: FontWeight.w900,
-                            //     letterSpacing: 0.2,
-                            //     shadows: [
-                            //       Shadow(
-                            //           color: Colors.black54,
-                            //           blurRadius: 8),
-                            //     ],
-                            //   ),
-                            // ),
                           ],
                         ),
                       ),
                     ],
                   ),
-                  // Pinned title
-                  // r
-                  titlePadding: const EdgeInsets.only(left: 56, bottom: 14),
                 ),
               ),
 
@@ -374,7 +356,7 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                             child: Text(
                               locationName,
                               style: TextStyle(
-                                color: Constants.OrangeColor,
+                                color: Constants.secondaryColor,
                                 fontSize: 20,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -385,24 +367,24 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(
-                                color: Constants.OrangeColor.withOpacity(0.12),
+                                color: Constants.secondaryColor.withOpacity(0.12),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: Constants.OrangeColor.withOpacity(0.4),
+                                  color: Constants.secondaryColor.withOpacity(0.4),
                                 ),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.bookmark,
-                                      size: 12, color: Constants.OrangeColor),
+                                  FaIcon(FontAwesomeIcons.solidBookmark,
+                                      size: 12, color: Constants.secondaryColor),
                                   const SizedBox(width: 4),
                                   Text(
                                     'Saved',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
-                                      color: Constants.OrangeColor,
+                                      color: Constants.secondaryColor,
                                     ),
                                   ),
                                 ],
@@ -417,7 +399,7 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                       Text(
                         description,
                         style: const TextStyle(
-                          color: Colors.black87,
+                          color: Constants.textPrimaryColor,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           height: 1.6,
@@ -430,13 +412,13 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                       Row(
                         children: [
                           _infoTile(
-                            icon: Icons.route_sharp,
+                            icon: FontAwesomeIcons.route,
                             label: 'Distance',
                             value: distance,
                           ),
                           const SizedBox(width: 10),
                           _infoTile(
-                            icon: Icons.access_time_sharp,
+                            icon: FontAwesomeIcons.clock,
                             label: 'Opening Hours',
                             value: timings,
                           ),
@@ -454,26 +436,26 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                              color: Constants.greyColor, width: 1.2),
-                          boxShadow: const  [
+                              color: Constants.borderColor, width: 1.2),
+                          boxShadow: const [
                             BoxShadow(
-                              color:  Colors.black,
+                              color: Colors.black12,
                               blurRadius: 8,
-                              offset:  Offset(0, 2),
+                              offset: Offset(0, 2),
                             ),
                           ],
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.phone_in_talk_outlined,
-                                color: Constants.OrangeColor, size: 16),
+                            FaIcon(FontAwesomeIcons.phone,
+                                color: Constants.secondaryColor, size: 16),
                             const SizedBox(width: 8),
                             const Text(
                               'Contact Number',
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.black87,
+                                color: Constants.textPrimaryColor,
                               ),
                             ),
                             const Spacer(),
@@ -482,7 +464,7 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: Constants.greyTextColor,
+                                color: Constants.textSecondaryColor,
                               ),
                             ),
                           ],
@@ -508,9 +490,9 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                           decoration: BoxDecoration(
                             color: Constants.whiteColor,
                             borderRadius: BorderRadius.circular(20),
-                            boxShadow:const  [
+                            boxShadow: const [
                               BoxShadow(
-                                color: Colors.black,
+                                color: Colors.black12,
                                 blurRadius: 12,
                                 offset: Offset(0, 4),
                               ),
@@ -525,9 +507,9 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                                   'assets/images/map.png',
                                   fit: BoxFit.cover,
                                   errorBuilder: (_, __, ___) => Container(
-                                    color: Constants.greyColor,
-                                    child: Icon(Icons.map_outlined,
-                                        color: Constants.greyTextColor,
+                                    color: Constants.pageBackgroundColor,
+                                    child: FaIcon(FontAwesomeIcons.map,
+                                        color: Constants.textSecondaryColor,
                                         size: 48),
                                   ),
                                 ),
@@ -539,11 +521,11 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 12, vertical: 6),
                                     decoration: BoxDecoration(
-                                      gradient: Constants.redGradient,
+                                      gradient: Constants.buttonGradient,
                                       borderRadius: BorderRadius.circular(20),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Constants.redColor
+                                          color: Constants.secondaryColor
                                               .withOpacity(0.4),
                                           blurRadius: 8,
                                           offset: const Offset(0, 2),
@@ -553,7 +535,7 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                                     child: const Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        Icon(Icons.map_outlined,
+                                        FaIcon(FontAwesomeIcons.map,
                                             color: Colors.white, size: 13),
                                         SizedBox(width: 5),
                                         Text(
@@ -591,11 +573,11 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                           width: double.infinity,
                           height: 54,
                           decoration: BoxDecoration(
-                            gradient: Constants.orangeGradient,
+                            gradient: Constants.buttonGradient,
                             borderRadius: BorderRadius.circular(30),
                             boxShadow: [
                               BoxShadow(
-                                color: Constants.redColor.withOpacity(0.4),
+                                color: Constants.secondaryColor.withOpacity(0.4),
                                 blurRadius: 14,
                                 offset: const Offset(0, 5),
                               ),
@@ -615,8 +597,8 @@ debugPrint('📍 After trim: lat=$latitude, lng=$longitude');
                                   ),
                                 ),
                                 SizedBox(width: 8),
-                                Icon(
-                                  Icons.arrow_outward_rounded,
+                                FaIcon(
+                                  FontAwesomeIcons.arrowRight,
                                   color: Colors.white,
                                   size: 18,
                                 ),

@@ -8,12 +8,15 @@ class GreyButton extends StatelessWidget {
   final Function OntapFunction;
   final double topBottomMargin;
   final double leftRightMargin;
+
   const GreyButton({
     super.key,
     required this.topBottomPadding,
     required this.leftRightPadding,
     required this.widget_,
-    required this.OntapFunction, required this.topBottomMargin, required this.leftRightMargin,
+    required this.OntapFunction,
+    required this.topBottomMargin,
+    required this.leftRightMargin,
   });
 
   @override
@@ -25,17 +28,29 @@ class GreyButton extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.symmetric(
           vertical: topBottomMargin,
-          horizontal: leftRightMargin
+          horizontal: leftRightMargin,
         ),
         decoration: BoxDecoration(
           color: Constants.greyColor,
           borderRadius: BorderRadius.circular(Constants.buttonBorderRadius),
+          border: Border.all(
+            color: Constants.borderColor,
+            width: 1.2,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 6,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Center(
           child: Padding(
             padding: EdgeInsets.symmetric(
-                vertical: topBottomPadding,
-                horizontal: leftRightPadding), // Adjust the padding as needed
+              vertical: topBottomPadding,
+              horizontal: leftRightPadding,
+            ),
             child: widget_,
           ),
         ),

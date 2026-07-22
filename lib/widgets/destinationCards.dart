@@ -3,6 +3,7 @@ import 'package:citi_guide/screens/Cities/cities.dart';
 import 'package:citi_guide/widgets/card.dart';
 import 'package:citi_guide/widgets/transparentButton.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class DestinationCards extends StatelessWidget {
   final String imgPath;
@@ -37,9 +38,9 @@ class DestinationCards extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            color: Constants.primaryColor.withOpacity(0.12),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -63,7 +64,7 @@ class DestinationCards extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.black.withOpacity(0.3),
+                      Colors.black.withOpacity(0.4),
                       Colors.transparent,
                     ],
                   ),
@@ -81,7 +82,7 @@ class DestinationCards extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: Constants.greyColor,
+                  color: Constants.textSecondaryColor,
                   fontSize: isSmallScreen ? 10 : 12,
                   fontWeight: FontWeight.w600,
                 ),
@@ -100,7 +101,7 @@ class DestinationCards extends StatelessWidget {
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
                     colors: [
-                      Colors.black.withOpacity(0.4),
+                      Colors.black.withOpacity(0.5),
                       Colors.transparent,
                     ],
                   ),
@@ -119,9 +120,9 @@ class DestinationCards extends StatelessWidget {
                   Expanded(
                     child: Row(
                       children: [
-                        Icon(
-                          Icons.location_on_rounded,
-                          color: Constants.greyColor,
+                        FaIcon(
+                          FontAwesomeIcons.locationDot,
+                          color: Constants.textSecondaryColor,
                           size: isSmallScreen ? 8 : 10,
                         ),
                         const SizedBox(width: 2),
@@ -132,7 +133,7 @@ class DestinationCards extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: isSmallScreen ? 8 : 10,
-                              color: Constants.greyColor,
+                              color: Constants.textSecondaryColor,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -150,7 +151,7 @@ class DestinationCards extends StatelessWidget {
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
@@ -159,7 +160,7 @@ class DestinationCards extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: isSmallScreen ? 8 : 10,
-                        color: Constants.greyColor,
+                        color: Constants.textSecondaryColor,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -212,8 +213,8 @@ class DestinationCards extends StatelessWidget {
   Widget _buildFallback() {
     return Container(
       color: Colors.grey.shade200,
-      child: Icon(
-        Icons.image_not_supported_rounded,
+      child: FaIcon(
+        FontAwesomeIcons.image,
         color: Colors.grey.shade400,
         size: 40,
       ),
