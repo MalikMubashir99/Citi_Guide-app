@@ -7,6 +7,8 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:location/location.dart';
 import 'package:http/http.dart' as http;
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:citi_guide/Constants/constants.dart';
 
 class MapPage extends StatefulWidget {
   final double latitudeDetected;
@@ -99,19 +101,17 @@ class _MapPageState extends State<MapPage> {
         ? _currentP!.longitude
         : _pDestination.longitude;
 
-    // Correct LatLngBounds syntax - positional arguments
     final bounds = LatLngBounds(
-      LatLng(minLat, minLng), // southwest
-      LatLng(maxLat, maxLng), // northeast
+      LatLng(minLat, minLng),
+      LatLng(maxLat, maxLng),
     );
 
     setState(() => _followMe = false);
-    
-    // Use fitCamera instead of fitBounds
+
     _mapController.fitCamera(
       CameraFit.bounds(
         bounds: bounds,
-        padding: 80,
+        padding: const EdgeInsets.all(80),
       ),
     );
   }
@@ -253,7 +253,11 @@ class _MapPageState extends State<MapPage> {
             ),
           ],
         ),
-        child: Icon(icon, color: iconColor, size: size * 0.5),
+        child: FaIcon(
+          icon,
+          color: iconColor,
+          size: size * 0.5,
+        ),
       ),
     );
   }
@@ -290,9 +294,9 @@ class _MapPageState extends State<MapPage> {
                       point: _currentP!,
                       width: 40,
                       height: 40,
-                      child: const Icon(
-                        Icons.location_pin,
-                        color: Colors.blue,
+                      child: const FaIcon(
+                        FontAwesomeIcons.locationDot,
+                        color: Constants.secondaryColor,
                         size: 40,
                       ),
                     ),
@@ -301,9 +305,9 @@ class _MapPageState extends State<MapPage> {
                     point: _pDestination,
                     width: 40,
                     height: 40,
-                    child: const Icon(
-                      Icons.location_pin,
-                      color: Colors.red,
+                    child: const FaIcon(
+                      FontAwesomeIcons.mapPin,
+                      color: Color(0xFFFF6B35), // Vibrant orange/red for destination
                       size: 40,
                     ),
                   ),
@@ -314,7 +318,7 @@ class _MapPageState extends State<MapPage> {
                   Polyline(
                     points: routePoints,
                     strokeWidth: 5,
-                    color: Colors.blue,
+                    color: Constants.secondaryColor,
                   ),
                 ],
               ),
@@ -330,8 +334,9 @@ class _MapPageState extends State<MapPage> {
               children: [
                 // Back button
                 _floatingCircleButton(
-                  icon: Icons.arrow_back,
+                  icon: FontAwesomeIcons.arrowLeft,
                   onTap: () => Navigator.pop(context),
+                  iconColor: Constants.textPrimaryColor,
                   size: 42,
                 ),
                 const SizedBox(width: 10),
@@ -353,16 +358,20 @@ class _MapPageState extends State<MapPage> {
                         ),
                       ],
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.place, color: Colors.red, size: 18),
-                        SizedBox(width: 6),
+                        const FaIcon(
+                          FontAwesomeIcons.locationDot,
+                          color: Color(0xFFFF6B35),
+                          size: 18,
+                        ),
+                        const SizedBox(width: 6),
                         Text(
                           "Destination",
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            color: Constants.textPrimaryColor,
                           ),
                         ),
                       ],
@@ -382,17 +391,18 @@ class _MapPageState extends State<MapPage> {
               children: [
                 // Overview
                 _floatingCircleButton(
-                  icon: Icons.zoom_out_map,
+                  icon: FontAwesomeIcons.maximize,
                   onTap: _showOverview,
+                  iconColor: Constants.textPrimaryColor,
                   size: 44,
                 ),
                 const SizedBox(height: 10),
 
                 // Destination
                 _floatingCircleButton(
-                  icon: Icons.place,
+                  icon: FontAwesomeIcons.locationDot,
                   onTap: _cameraToDestination,
-                  iconColor: Colors.red,
+                  iconColor: const Color(0xFFFF6B35),
                   size: 44,
                 ),
                 const SizedBox(height: 10),
@@ -409,7 +419,7 @@ class _MapPageState extends State<MapPage> {
                     width: 52,
                     height: 52,
                     decoration: BoxDecoration(
-                      color: _followMe ? Colors.blue : Colors.white,
+                      color: _followMe ? Constants.secondaryColor : Colors.white,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -419,9 +429,11 @@ class _MapPageState extends State<MapPage> {
                         ),
                       ],
                     ),
-                    child: Icon(
-                      _followMe ? Icons.navigation : Icons.navigation_outlined,
-                      color: _followMe ? Colors.white : Colors.black87,
+                    child: FaIcon(
+                      _followMe
+                          ? FontAwesomeIcons.locationCrosshairs
+                          : FontAwesomeIcons.locationCrosshairs,
+                      color: _followMe ? Colors.white : Constants.textPrimaryColor,
                       size: 26,
                     ),
                   ),

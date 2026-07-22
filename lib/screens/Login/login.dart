@@ -3,14 +3,15 @@ import 'package:citi_guide/screens/Admin/admin.dart';
 import 'package:citi_guide/screens/Admin/fetchData.dart';
 import 'package:citi_guide/screens/Cities/SelectCity.dart';
 import 'package:citi_guide/screens/Dashboard/dashboard.dart';
-import 'package:citi_guide/screens/SignUpPages/signUp1.dart';
+import 'package:citi_guide/screens/Login/login.dart';
 import 'package:citi_guide/screens/SignUpPages/signUp2.dart';
 import 'package:citi_guide/screens/forgotPassword/forgotPwd.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -27,7 +28,7 @@ class _LoginState extends State<Login> {
   final TextEditingController email = TextEditingController();
   final TextEditingController pwd = TextEditingController();
 
-  final GoogleSignIn _googleSignIn = GoogleSignIn(scopes: ['email']);
+  final GoogleSignIn _googleSignIn = GoogleSignIn.standard(scopes: ['email']);
 
   @override
   void dispose() {
@@ -231,7 +232,7 @@ class _LoginState extends State<Login> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: Constants.OrangeColor,
+        backgroundColor: Constants.secondaryColor,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         margin: const EdgeInsets.all(16),
@@ -319,7 +320,7 @@ class _LoginState extends State<Login> {
     final isSmallScreen = size.height < 700;
 
     return Scaffold(
-      backgroundColor: const Color(0xfffbf8f3),
+      backgroundColor: Constants.backgroundColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -348,6 +349,7 @@ class _LoginState extends State<Login> {
                             child: Image.asset(
                               Constants.appLogo,
                               height: isSmallScreen ? 36 : 40,
+                              color: Constants.primaryColor, // Luxury touch
                             ),
                           ),
 
@@ -357,7 +359,7 @@ class _LoginState extends State<Login> {
                           Text(
                             "Log in",
                             style: TextStyle(
-                              color: const Color(0xff1a1a1a),
+                              color: Constants.textPrimaryColor,
                               fontSize: isSmallScreen ? 26 : 28,
                               fontWeight: FontWeight.w900,
                               letterSpacing: -0.5,
@@ -367,10 +369,10 @@ class _LoginState extends State<Login> {
                           SizedBox(height: isSmallScreen ? 20 : 28),
 
                           // ── Email Label ──
-                          const Text(
+                          Text(
                             "Email address",
                             style: TextStyle(
-                              color: Color(0xff888888),
+                              color: Constants.textSecondaryColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
@@ -380,7 +382,7 @@ class _LoginState extends State<Login> {
 
                           // ── Email Field ──
                           TextFormField(
-                            cursorColor: Constants.OrangeColor,
+                            cursorColor: Constants.secondaryColor,
                             controller: email,
                             validator: validateEmail,
                             autovalidateMode:
@@ -396,7 +398,7 @@ class _LoginState extends State<Login> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Constants.OrangeColor,
+                                  color: Constants.secondaryColor,
                                   width: 1.5,
                                 ),
                                 borderRadius: BorderRadius.circular(12),
@@ -423,10 +425,10 @@ class _LoginState extends State<Login> {
                           SizedBox(height: isSmallScreen ? 16 : 20),
 
                           // ── Password Label ──
-                          const Text(
+                          Text(
                             "Password",
                             style: TextStyle(
-                              color: Color(0xff888888),
+                              color: Constants.textSecondaryColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
@@ -436,7 +438,7 @@ class _LoginState extends State<Login> {
 
                           // ── Password Field ──
                           TextFormField(
-                            cursorColor: Constants.OrangeColor,
+                            cursorColor: Constants.secondaryColor,
                             controller: pwd,
                             obscureText: _isObscured,
                             validator: validatePwd,
@@ -452,7 +454,7 @@ class _LoginState extends State<Login> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Constants.OrangeColor,
+                                  color: Constants.secondaryColor,
                                   width: 1.5,
                                 ),
                                 borderRadius: BorderRadius.circular(12),
@@ -465,10 +467,10 @@ class _LoginState extends State<Login> {
                                 fontSize: 13,
                               ),
                               suffixIcon: IconButton(
-                                icon: Icon(
+                                icon: FaIcon(
                                   _isObscured
-                                      ? Icons.visibility_off_rounded
-                                      : Icons.visibility_rounded,
+                                      ? FontAwesomeIcons.eyeSlash
+                                      : FontAwesomeIcons.eye,
                                   color: const Color(0xff999999),
                                   size: 18,
                                 ),
@@ -499,10 +501,10 @@ class _LoginState extends State<Login> {
                                   builder: (_) => const ForgotPwdScreen(),
                                 ),
                               ),
-                              child: const Text(
+                              child: Text(
                                 "Forgot password?",
                                 style: TextStyle(
-                                  color: Color(0xff888888),
+                                  color: Constants.textSecondaryColor,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                   decoration: TextDecoration.underline,
@@ -517,12 +519,12 @@ class _LoginState extends State<Login> {
                           Container(
                             width: double.infinity,
                             decoration: BoxDecoration(
-                              gradient: Constants.orangeGradient,
+                              gradient: Constants.buttonGradient,
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
-                                  color:
-                                      Constants.OrangeColor.withOpacity(0.3),
+                                  color: Constants.secondaryColor
+                                      .withOpacity(0.3),
                                   blurRadius: 12,
                                   offset: const Offset(0, 4),
                                 ),
@@ -585,7 +587,7 @@ class _LoginState extends State<Login> {
                                 child: Text(
                                   "Or login with",
                                   style: TextStyle(
-                                    color: const Color(0xff888888),
+                                    color: Constants.textSecondaryColor,
                                     fontSize: isSmallScreen ? 11 : 12,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -608,18 +610,19 @@ class _LoginState extends State<Login> {
                             children: [
                               _socialButton(
                                 onTap: () => debugPrint("Facebook"),
-                                child: Image.asset(
-                                  'assets/images/facebook.png',
-                                  height: isSmallScreen ? 18 : 20,
+                                child: const FaIcon(
+                                  FontAwesomeIcons.facebook,
+                                  color: Color(0xFF1877F2),
+                                  size: 22,
                                 ),
                               ),
                               const SizedBox(width: 12),
                               _socialButton(
                                 onTap: () => debugPrint("Apple"),
-                                child: Icon(
-                                  Icons.apple_rounded,
-                                  color: const Color(0xff1a1a1a),
-                                  size: isSmallScreen ? 18 : 20,
+                                child: const FaIcon(
+                                  FontAwesomeIcons.apple,
+                                  color: Color(0xff1a1a1a),
+                                  size: 22,
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -628,13 +631,12 @@ class _LoginState extends State<Login> {
                                     ? null
                                     : _handleGoogleSignIn,
                                 child: _isLoading
-                                    ?const SizedBox(
+                                    ? const SizedBox(
                                         height: 20,
                                         width: 20,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2,
-                                          color:
-                                               Color(0xff888888),
+                                          color: Color(0xff888888),
                                         ),
                                       )
                                     : Image.asset(
@@ -652,10 +654,10 @@ class _LoginState extends State<Login> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Text(
+                                Text(
                                   "Don't have an account?",
                                   style: TextStyle(
-                                    color: Color(0xff888888),
+                                    color: Constants.textSecondaryColor,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -668,10 +670,10 @@ class _LoginState extends State<Login> {
                                       builder: (_) => const SignUp2(),
                                     ),
                                   ),
-                                  child: const Text(
+                                  child: Text(
                                     "Sign up",
                                     style: TextStyle(
-                                      color: Color(0xff1a1a1a),
+                                      color: Constants.secondaryColor,
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                       decoration: TextDecoration.underline,

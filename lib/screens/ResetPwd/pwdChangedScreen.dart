@@ -1,6 +1,6 @@
 import 'package:citi_guide/Constants/constants.dart';
-import 'package:citi_guide/widgets/blueButton.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class PwdChangedScreen extends StatefulWidget {
   const PwdChangedScreen({super.key});
@@ -13,67 +13,112 @@ class _PwdChangedScreenState extends State<PwdChangedScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Constants.backgroundColor,
       body: Center(
         child: Container(
-          margin: const EdgeInsets.only(left: 20, right: 20),
+          margin: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              // ── Success Icon ───────────────────────────────────────────
               Container(
-                  height: 250,
-                  width: double.infinity,
-                  margin: const EdgeInsets.symmetric(vertical: 15),
-                  child: Image.asset('assets/images/profile.jpeg')),
+                height: 120,
+                width: 120,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Constants.secondaryColor.withOpacity(0.1),
+                  border: Border.all(
+                    color: Constants.secondaryColor.withOpacity(0.3),
+                    width: 2,
+                  ),
+                ),
+                child: const Icon(
+                  FontAwesomeIcons.check,
+                  color: Constants.secondaryColor,
+                  size: 60,
+                ),
+              ),
+              
+              const SizedBox(height: 32),
+
+              // ── Title ──────────────────────────────────────────────────
+              const Text(
+                "Password Changed",
+                style: TextStyle(
+                  color: Constants.textPrimaryColor,
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.5,
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              // ── Subtitle ──────────────────────────────────────────────
+              const Text(
+                "Your password has been changed successfully.",
+                style: TextStyle(
+                  color: Constants.textSecondaryColor,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  height: 1.5,
+                ),
+                textAlign: TextAlign.center,
+              ),
+
+              const SizedBox(height: 40),
+
+              // ── Back to Login Button ──────────────────────────────────
               Container(
-                margin: const EdgeInsets.symmetric(vertical: 15),
-                alignment: Alignment.center,
-                child: const Text(
-                  "Password changed",
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontFamily: 'myfonts',
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  gradient: Constants.buttonGradient,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Constants.secondaryColor.withOpacity(0.3),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 14,
+                        horizontal: 24,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: const [
+                          Icon(
+                            FontAwesomeIcons.arrowLeft,
+                            color: Colors.white,
+                            size: 18,
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            "Back to Login",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-              Container(
-                alignment: Alignment.center,
-                child: const Text(
-                  "Your password has been changed  successfully",
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w200,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-              //login in  button
-              BlueButton(
-                topBottomPadding: Constants.searchBarButtonHeight,
-                leftRightPadding: 10,
-                widget_: Text(
-                  "Back to login",
-                  style: TextStyle(
-                    color: Constants.greyColor,
-                    fontFamily: 'myfonts',
-                    fontSize: 12,
-                    fontWeight: FontWeight.w200,
-                  ),
-                ),
-                OntapFunction: () {
-                  print("tapped");
-                },
-                topBottomMargin: 0,
-                leftRightMargin: 0,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
+
+              const SizedBox(height: 20),
             ],
           ),
         ),

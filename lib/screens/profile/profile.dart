@@ -9,6 +9,7 @@ import 'package:citi_guide/screens/SignOut/signOut.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -74,7 +75,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void showMessage(String msg) {
     final snackBar = SnackBar(
       content: Text(msg),
-      backgroundColor: Constants.OrangeColor,
+      backgroundColor: Constants.secondaryColor,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       margin: const EdgeInsets.all(16),
@@ -106,7 +107,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const Text(
                     'Enter your current password to save changes.',
                     style: TextStyle(
-                      color:  Color(0xff888888),
+                      color: Constants.textSecondaryColor,
                       fontSize: 13,
                     ),
                   ),
@@ -114,7 +115,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   TextField(
                     controller: currentPwdController,
                     obscureText: obscure,
-                    cursorColor: Constants.OrangeColor,
+                    cursorColor: Constants.secondaryColor,
                     decoration: InputDecoration(
                       hintText: 'Current password',
                       isDense: true,
@@ -127,13 +128,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(
-                          color: Constants.OrangeColor,
+                          color: Constants.secondaryColor,
                         ),
                       ),
                       suffixIcon: IconButton(
-                        icon: Icon(
-                          obscure ? Icons.visibility_off : Icons.visibility,
+                        icon: FaIcon(
+                          obscure
+                              ? FontAwesomeIcons.eyeSlash
+                              : FontAwesomeIcons.eye,
                           color: const Color(0xff999999),
+                          size: 18,
                         ),
                         onPressed: () =>
                             setStateDialog(() => obscure = !obscure),
@@ -156,7 +160,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Text(
                     'Confirm',
                     style: TextStyle(
-                      color: Constants.OrangeColor,
+                      color: Constants.secondaryColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -236,7 +240,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final isSmallScreen = size.height < 700;
 
     return Scaffold(
-      backgroundColor: const Color(0xfffbf8f3),
+      backgroundColor: Constants.backgroundColor,
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
@@ -251,7 +255,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Constants.greyTextColor.withOpacity(0.2),
+                      color: Constants.textSecondaryColor.withOpacity(0.2),
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                       spreadRadius: 2,
@@ -269,8 +273,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: widget.profile.isEmpty ||
                             widget.profile ==
                                 'assets/images/profileDefaultImg.jpg'
-                        ? Icon(
-                            Icons.person_rounded,
+                        ? FaIcon(
+                            FontAwesomeIcons.user,
                             size: isSmallScreen ? 40 : 50,
                             color: Colors.grey.shade400,
                           )
@@ -289,7 +293,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Text(
                       widget.username,
                       style: TextStyle(
-                        color: const Color(0xff1a1a1a),
+                        color: Constants.textPrimaryColor,
                         fontSize: isSmallScreen ? 20 : 24,
                         fontWeight: FontWeight.w900,
                         letterSpacing: -0.3,
@@ -302,7 +306,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Text(
                       widget.email,
                       style: TextStyle(
-                        color: const Color(0xff888888),
+                        color: Constants.textSecondaryColor,
                         fontSize: isSmallScreen ? 11 : 12,
                         fontWeight: FontWeight.w500,
                       ),
@@ -325,7 +329,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // ── Name Field ──
-                      _buildFieldLabel("Name", Icons.person_rounded),
+                      _buildFieldLabel("Name", FontAwesomeIcons.user),
                       const SizedBox(height: 8),
                       _buildTextField(
                         controller: usernameController,
@@ -339,7 +343,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                       // ── Password Field ──
                       _buildFieldLabel(
-                          "New Password (optional)", Icons.lock_rounded),
+                          "New Password (optional)", FontAwesomeIcons.lock),
                       const SizedBox(height: 8),
                       _buildPasswordField(
                         controller: pwdController,
@@ -359,9 +363,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               color: const Color(0xffe5e5e5),
                               width: 1.2,
                             ),
-                            boxShadow: const  [
+                            boxShadow: const [
                               BoxShadow(
-                                color: Colors.black,
+                                color: Colors.black12,
                                 blurRadius: 8,
                                 offset: Offset(0, 2),
                               ),
@@ -371,7 +375,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             children: [
                               _buildAdminButton(
                                 title: 'Added Locations',
-                                icon: Icons.location_on_rounded,
+                                icon: FontAwesomeIcons.locationDot,
                                 onTap: () {
                                   Navigator.push(
                                     context,
@@ -393,7 +397,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               _buildAdminButton(
                                 title: 'Add A New Place',
-                                icon: Icons.add_location_rounded,
+                                icon: FontAwesomeIcons.plusCircle,
                                 onTap: () {
                                   Navigator.push(
                                     context,
@@ -422,11 +426,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           Expanded(
                             child: Container(
                               decoration: BoxDecoration(
-                                gradient: Constants.orangeGradient,
+                                gradient: Constants.buttonGradient,
                                 borderRadius: BorderRadius.circular(12),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Constants.OrangeColor.withOpacity(0.3),
+                                    color: Constants.secondaryColor.withOpacity(0.3),
                                     blurRadius: 12,
                                     offset: const Offset(0, 4),
                                   ),
@@ -450,8 +454,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        const Icon(Icons.check_rounded,
-                                            color: Colors.white, size: 18),
+                                        const FaIcon(
+                                          FontAwesomeIcons.check,
+                                          color: Colors.white,
+                                          size: 16,
+                                        ),
                                         const SizedBox(width: 8),
                                         Text(
                                           'Update Profile',
@@ -480,9 +487,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               boxShadow: const [
                                 BoxShadow(
-                                  color:  Colors.black,
+                                  color: Colors.black12,
                                   blurRadius: 8,
-                                  offset:  Offset(0, 2),
+                                  offset: Offset(0, 2),
                                 ),
                               ],
                             ),
@@ -501,9 +508,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 },
                                 child: Padding(
                                   padding: const EdgeInsets.all(12),
-                                  child: Icon(
-                                    Icons.logout_rounded,
-                                    color: Constants.OrangeColor,
+                                  child: FaIcon(
+                                    FontAwesomeIcons.rightFromBracket,
+                                    color: Constants.secondaryColor,
                                     size: 20,
                                   ),
                                 ),
@@ -605,7 +612,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     );
                   }
                 },
-                tabBackgroundColor: Constants.OrangeColor,
+                tabBackgroundColor: Constants.secondaryColor,
                 gap: 8,
                 padding: const EdgeInsets.all(10),
                 tabs: const [
@@ -655,13 +662,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _buildFieldLabel(String label, IconData icon) {
     return Row(
       children: [
-        Icon(icon, color: const Color(0xff888888), size: 16),
+        FaIcon(icon, color: Constants.textSecondaryColor, size: 16),
         const SizedBox(width: 8),
         Text(
           label,
           style: const TextStyle(
             fontSize: 13,
-            color: Color(0xff888888),
+            color: Constants.textSecondaryColor,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -675,7 +682,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required String? Function(String?) validator,
   }) {
     return TextFormField(
-      cursorColor: Constants.OrangeColor,
+      cursorColor: Constants.secondaryColor,
       controller: controller,
       validator: validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -692,7 +699,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           borderRadius: BorderRadius.circular(12),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Constants.OrangeColor),
+          borderSide: BorderSide(color: Constants.secondaryColor),
           borderRadius: BorderRadius.circular(12),
         ),
         enabledBorder: OutlineInputBorder(
@@ -705,7 +712,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
       ),
       style: const TextStyle(
-        color: Color(0xff1a1a1a),
+        color: Constants.textPrimaryColor,
         fontSize: 13,
         fontWeight: FontWeight.w500,
       ),
@@ -718,7 +725,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required String? Function(String?) validator,
   }) {
     return TextFormField(
-      cursorColor: Constants.OrangeColor,
+      cursorColor: Constants.secondaryColor,
       controller: controller,
       keyboardType: TextInputType.text,
       validator: validator,
@@ -736,7 +743,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           borderRadius: BorderRadius.circular(12),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Constants.OrangeColor),
+          borderSide: BorderSide(color: Constants.secondaryColor),
           borderRadius: BorderRadius.circular(12),
         ),
         enabledBorder: OutlineInputBorder(
@@ -744,10 +751,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           borderRadius: BorderRadius.circular(12),
         ),
         suffixIcon: IconButton(
-          icon: Icon(
+          icon: FaIcon(
             _isObscured
-                ? Icons.visibility_off_rounded
-                : Icons.visibility_rounded,
+                ? FontAwesomeIcons.eyeSlash
+                : FontAwesomeIcons.eye,
             color: const Color(0xff999999),
             size: 18,
           ),
@@ -763,7 +770,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
       ),
       style: const TextStyle(
-        color: Color(0xff1a1a1a),
+        color: Constants.textPrimaryColor,
         fontSize: 13,
         fontWeight: FontWeight.w500,
       ),
@@ -796,21 +803,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           child: Row(
             children: [
-              Icon(icon, color: Constants.OrangeColor, size: 18),
+              FaIcon(icon, color: Constants.secondaryColor, size: 18),
               const SizedBox(width: 10),
               Text(
                 title,
                 style: const TextStyle(
                   fontSize: 14,
-                  color: Color(0xff1a1a1a),
+                  color: Constants.textPrimaryColor,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.1,
                 ),
               ),
               const Spacer(),
-              const Icon(
-                Icons.arrow_forward_rounded,
-                color:  Color(0xffd0d0d0),
+              const FaIcon(
+                FontAwesomeIcons.chevronRight,
+                color: Color(0xffd0d0d0),
                 size: 16,
               ),
             ],
